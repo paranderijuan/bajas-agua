@@ -913,6 +913,11 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   var queInforme = "AGUA";
   // La escala es la de la estancia: 5,5 o más bien; de 5 a 5,4 regular; abajo de 5 mal.
   var KV_BIEN = 5.5, KV_REGULAR = 5;
+
+  // La lista "Para arreglar" arranca limpia: solo mira las mediciones de acá en
+  // adelante. El histórico viejo queda para los informes, no para mandar a nadie
+  // a recorrer potreros que se midieron hace meses.
+  var DESDE_ARREGLAR = "2026-12-01";
   var verEstado = "PENDIENTE", verLimp = "FALTA", enLinea = true, sinEnviar = 0;
   var tipoLimpSel = "LIMPIEZA", tipoMarcaSel = "A LIMPIAR", abiertoPot = "";
   var mapa = null, marcador = null, capaSat = null, capaCalle = null, puntoTmp = null, viendoSat = true;
@@ -2129,8 +2134,12 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   }
 
   function pintarChoquePot(){
+    var paraArreglar = (verPot === "ARREGLAR");
     var ultima = {};
     var ms = mediciones();
+    if (paraArreglar){
+      ms = ms.filter(function(f){ return corta2(f.FECHA) >= DESDE_ARREGLAR; });
+    }
     for (var i=0;i<ms.length;i++){
       var f = ms[i], k = clavePot(f.POTRERO);
       if (!ultima[k] || String(f.FECHA) >= String(ultima[k].FECHA)) ultima[k] = f;
@@ -2140,7 +2149,6 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     // primero los peores, que son los que hay que ir a ver
     lista.sort(function(a,b){ return (parseFloat(a.KV)||0) - (parseFloat(b.KV)||0); });
 
-    var paraArreglar = (verPot === "ARREGLAR");
     if (paraArreglar){
       lista = lista.filter(function(x){
         var v = parseFloat(x.KV);
@@ -2156,7 +2164,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       var dd = diasEntre(corta2(x.FECHA), hoy);
       html += '<li><div class="item" style="--c:var('+colorKv(x.KV)+')">'
             +   '<div class="fila1"><span class="pot">'+esc(x.POTRERO)+'</span>'
-            +     '<time>'+(dd === 0 ? "hoy" : (dd === 1 ? "ayer" : "hace "+dd+" días"))+'</time></div>'
+            +     '<time>'+(dd <= 0 ? "hoy" : (dd === 1 ? "ayer" : "hace "+dd+" días"))+'</time></div>'
             +   '<div class="tip" style="color:var('+colorKv(x.KV)+')">'+esc(kvTexto(x))+'</div>'
             +   '<div class="obs">Lo midió '+esc(x.CARGADO_POR||"—")+'</div>'
             +   (paraArreglar
@@ -2166,9 +2174,11 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     }
     $("listaChoquePot").innerHTML = html;
     $("vacioChoquePot").hidden = lista.length > 0;
-    $("vacioChoquePot").textContent = paraArreglar
-      ? "Ningún potrero quedó abajo de 5,5 kV en la última medición."
-      : "Todavía no hay mediciones cargadas.";
+    $("vacioChoquePot").textContent = !paraArreglar
+      ? "Todavía no hay mediciones cargadas."
+      : (ms.length
+           ? "Ningún potrero quedó abajo de 5,5 kV en la última medición."
+           : "La lista cuenta desde el " + corta(DESDE_ARREGLAR) + ". Todavía no se midió nada.");
   }
 
 
