@@ -138,7 +138,10 @@ button.chico.apagado{opacity:.45;pointer-events:none}
 .torta-caja .refs span{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--fg)}
 .torta-caja .refs i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
 .torta-caja .refs b{margin-left:auto;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-#mapaInforme{height:320px;width:100%;border-radius:10px;margin-top:12px;background:var(--surface-2)}
+.lienzo-mapa{width:100%;height:min(58vh,440px);border-radius:12px;margin-top:12px;display:block;
+  background:#E7ECE1;border:1px solid var(--line)}
+.pie-mapa{margin:8px 0 0;font-size:13px;color:var(--fg-soft);min-height:19px}
+#mapaInforme{height:min(62vh,480px);width:100%;border-radius:10px;margin-top:12px;background:var(--surface-2)}
 
 ul.lista{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 li.fila-desliz{position:relative;overflow:hidden;border-radius:12px;background:transparent}
@@ -183,10 +186,39 @@ li.fila-desliz.abierta .zona-acciones{opacity:1}
 .panel-fix{margin-top:11px;border-top:1px dashed var(--line);padding-top:11px;display:flex;flex-direction:column;gap:9px}
 
 .rango{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.periodos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.periodos button{flex:1 1 auto;min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:999px;
-  color:var(--fg);font-size:14px;padding:6px 14px;cursor:pointer}
-.periodos button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
+/* solapas: todas adentro de una misma barra, la elegida en blanco */
+.periodos{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:12px;
+  background:var(--surface-2);border-radius:999px;padding:4px}
+.periodos button{min-height:36px;background:transparent;border:none;border-radius:999px;
+  color:var(--fg-soft);font-size:13.5px;font-weight:600;padding:7px 6px;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.periodos button[aria-pressed="true"]{background:var(--surface);color:var(--accent);
+  box-shadow:0 1px 3px rgba(0,0,0,.14)}
+/* los atajos de fecha son los únicos que van de a dos: no entran en una fila */
+#periodos{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+/* el choque tiene cinco solapas: tres arriba y dos abajo */
+#filtroChoque{grid-auto-flow:row;grid-template-columns:repeat(6,1fr)}
+#filtroChoque button{grid-column:span 2}
+#filtroChoque button:nth-child(4),#filtroChoque button:nth-child(5){grid-column:span 3}
+/* el cuadro del kit, igual al de la planilla */
+.cuadro{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+.cuadro th{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-soft);
+  font-weight:700;text-align:right;padding:0 4px 6px;white-space:nowrap}
+.cuadro th:first-child{text-align:left}
+.cuadro td{font-family:var(--font-mono);font-size:13px;font-weight:600;text-align:right;
+  padding:7px 5px;border-top:1px solid var(--line);white-space:nowrap}
+.cuadro td:first-child{font-family:var(--font-display);font-size:13.5px;text-align:left;
+  white-space:normal;line-height:1.15}
+.cuadro tr{cursor:pointer}
+.cuadro tr[aria-selected="true"] td{background:var(--surface-2)}
+.cuadro .mal{background:rgba(192,57,43,.16);color:var(--malo)}
+.cuadro .avisar{background:rgba(217,163,0,.20);color:#8a6400}
+.cuadro .falta{background:rgba(217,163,0,.12);color:var(--fg-soft)}
+.pendientes-kit{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.pendientes-kit div{font-size:13px;padding-left:14px;position:relative;color:var(--fg)}
+.pendientes-kit div:before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;
+  border-radius:50%;background:var(--c,var(--malo))}
+.pendientes-kit b{font-family:var(--font-display);font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px}
 .tile b{display:block;font-family:var(--font-mono);font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums}
@@ -202,6 +234,29 @@ li.fila-desliz.abierta .zona-acciones{opacity:1}
 .semana .col{width:100%;background:var(--s1);border-radius:4px 4px 0 0;min-height:2px}
 .semana .n{font-family:var(--font-mono);font-size:11px;color:var(--fg);font-variant-numeric:tabular-nums}
 .semana .f{font-family:var(--font-mono);font-size:10px;color:var(--fg-soft);white-space:nowrap}
+/* ranking compacto: una línea por potrero, con su barra */
+.rank{margin-top:10px}
+.rank .fila{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line)}
+.rank .fila:first-child{border-top:none}
+.rank .nom{flex:0 0 64px;font-family:var(--font-display);font-size:14.5px;font-weight:600;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .pista{flex:1;display:block;height:9px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.rank .llena{display:block;height:100%;border-radius:999px;background:var(--c,var(--line))}
+.rank .val{flex:0 0 56px;text-align:right;font-size:13.5px;font-weight:600;color:var(--c,var(--fg));
+  font-variant-numeric:tabular-nums}
+#kmPorAparato .nom{flex:0 0 92px}
+#kmPorAparato .fila{cursor:pointer}
+.rank .corte{display:flex;align-items:center;gap:8px;padding:9px 0 3px;font-size:11.5px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--fg-soft)}
+.rank .corte::after{content:"";flex:1;height:1px;background:var(--line)}
+/* lista de a una línea, para lo que no se mide hace rato */
+.renglones{margin-top:10px}
+.renglones .fila{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.renglones .fila:first-child{border-top:none}
+.renglones .nom{flex:0 0 64px;font-family:var(--font-display);font-size:14.5px;font-weight:600}
+.renglones .txt{flex:1;font-size:13.5px;color:var(--fg-soft)}
+.renglones .dia{font-size:13.5px;font-weight:600;color:var(--alerta);font-variant-numeric:tabular-nums}
+
 .leyenda{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px}
 .leyenda span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--fg-soft)}
 .leyenda i{width:12px;height:12px;border-radius:3px;background:var(--c);display:inline-block;flex:none}
@@ -431,15 +486,19 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   <!-- ============ LIMPIEZA ============ -->
   <section id="pantallaLimpieza" hidden>
     <div class="periodos" id="filtroLimpieza" style="margin-top:14px">
-      <button type="button" data-verl="FALTA" aria-pressed="true">Falta hacer</button>
-      <button type="button" data-verl="CARGAR" aria-pressed="false">Cargar</button>
-      <button type="button" data-verl="POTRERO" aria-pressed="false">Por potrero</button>
+      <button type="button" data-verl="FALTA" aria-pressed="true">Falta</button>
+      <button type="button" data-verl="CARGAR" aria-pressed="false">Ya lo hice</button>
+      <button type="button" data-verl="HOY" aria-pressed="false">Hoy</button>
+      <button type="button" data-verl="POTRERO" aria-pressed="false">Potreros</button>
+    </div>
+
+    <!-- ---- lo ya hecho hoy, en su propia solapa ---- -->
+    <div id="limpHoy" hidden>
+      <div class="card" id="cajaHoy"></div>
     </div>
 
     <!-- ---- lo que falta hacer ---- -->
     <div id="limpFalta">
-      <div class="card" id="cajaHoy"></div>
-
       <div class="card">
         <div class="campo">
           <label>Encargar un trabajo</label>
@@ -520,9 +579,226 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     <div id="limpPotrero" hidden></div>
   </section>
 
+
+  <!-- ============ CHOQUE ELÉCTRICO ============ -->
+  <section id="pantallaChoque" hidden>
+    <div class="periodos" id="filtroChoque" style="margin-top:14px">
+      <button type="button" data-verc="MEDIR" aria-pressed="true">Medir</button>
+      <button type="button" data-verc="PROBLEMA" aria-pressed="false">Problemas</button>
+      <button type="button" data-verc="ARREGLO" aria-pressed="false">Arreglos</button>
+      <button type="button" data-verc="POTRERO" aria-pressed="false">Potreros</button>
+      <button type="button" data-verc="KIT" aria-pressed="false">Kit</button>
+    </div>
+
+    <!-- ---- cargar la recorrida ---- -->
+    <div id="choqueMedir">
+      <form class="card" id="formChoque" autocomplete="off">
+        <div class="campo">
+          <label for="fechaC">Fecha</label>
+          <input type="date" id="fechaC" required>
+        </div>
+        <div class="campo">
+          <label for="potreroC">Potrero</label>
+          <input type="text" id="potreroC" list="potreros" placeholder="Ej: A24" required>
+        </div>
+        <div class="campo">
+          <label for="kvC">Voltaje (kV)</label>
+          <input type="number" id="kvC" step="0.1" min="0" max="25" inputmode="decimal" placeholder="Ej: 5.3" required>
+        </div>
+        <div class="campo">
+          <label for="ampC">Amperios (solo si el aparato los marca)</label>
+          <input type="number" id="ampC" step="0.1" min="0" inputmode="decimal" placeholder="Ej: 0">
+        </div>
+        <div class="campo" style="margin:0">
+          <label>Foto del medidor</label>
+          <div class="foto-caja">
+            <img class="miniatura" id="miniMedidor" alt="" hidden>
+            <div class="txt" id="fotoTxtMed">Sacale la foto a la pantalla del aparato y el número se carga solo</div>
+          </div>
+          <div class="botones-foto">
+            <button type="button" class="chico" id="btnCamaraMed">Cámara</button>
+            <button type="button" class="chico" id="btnGaleriaMed">Galería</button>
+          </div>
+        </div>
+        <button class="grande" type="submit" style="margin-top:14px">Agregar a la recorrida</button>
+      </form>
+
+      <h2 class="sec">Lo medido hoy</h2>
+      <ul class="lista" id="listaChoqueHoy"></ul>
+      <div class="vacio" id="vacioChoqueHoy" hidden>Todavía no se cargó ninguna medición hoy.</div>
+    </div>
+
+    <!-- ---- problemas del cerco ---- -->
+    <div id="choqueProblema" hidden>
+      <form class="card" id="formChoqueProb" autocomplete="off">
+        <div class="campo">
+          <label for="fechaCP">Fecha</label>
+          <input type="date" id="fechaCP" required>
+        </div>
+        <div class="campo">
+          <label for="potreroCP">Potrero</label>
+          <input type="text" id="potreroCP" list="potreros" placeholder="Ej: A24" required>
+        </div>
+        <div class="campo">
+          <label for="obsCP">¿Qué encontraste?</label>
+          <textarea id="obsCP" placeholder="Ej: rama caída sobre el alambre"></textarea>
+        </div>
+        <div class="campo">
+          <label>Foto del problema</label>
+          <div class="foto-caja">
+            <img class="miniatura" id="miniChoque" alt="" hidden>
+            <div class="txt" id="fotoTxtC">Obligatoria: sacale la foto a lo que encontraste</div>
+          </div>
+          <div class="botones-foto">
+            <button type="button" class="chico" id="btnCamaraC">Cámara</button>
+            <button type="button" class="chico" id="btnGaleriaC">Galería</button>
+          </div>
+        </div>
+        <div class="campo" style="margin:0">
+          <label>Ubicación</label>
+          <div class="foto-caja">
+            <div class="txt" id="ubicTxtC">Obligatoria: se marca con el GPS, parado donde está el problema</div>
+            <div class="botones-foto" style="margin-top:10px">
+              <button type="button" class="chico" id="btnUbicC">Estoy acá</button>
+            </div>
+          </div>
+        </div>
+        <button class="grande" type="submit" style="margin-top:14px">Guardar el problema</button>
+      </form>
+
+      <h2 class="sec">Problemas sin arreglar</h2>
+      <ul class="lista" id="listaChoqueProb"></ul>
+      <div class="vacio" id="vacioChoqueProb" hidden>No hay problemas de cerco sin arreglar.</div>
+    </div>
+
+
+    <!-- ---- arreglos del cerco ---- -->
+    <div id="choqueArreglo" hidden>
+      <form class="card" id="formArreglo" autocomplete="off">
+        <div class="campo">
+          <label for="fechaCA">Fecha</label>
+          <input type="date" id="fechaCA" required>
+        </div>
+        <div class="campo">
+          <label for="potreroCA">Potrero</label>
+          <input type="text" id="potreroCA" list="potreros" placeholder="Ej: A24" required>
+        </div>
+        <div class="campo">
+          <label>¿Qué se cambió o arregló?</label>
+          <div class="tipos" id="piezasCA">
+            <button type="button" class="tipo" data-pz="BATERÍA" style="--c:var(--accent)" aria-pressed="true">Batería<em>se cambió o se cargó</em></button>
+            <button type="button" class="tipo" data-pz="PLACA SOLAR" style="--c:var(--s2)" aria-pressed="false">Placa solar<em>se cambió o se limpió</em></button>
+            <button type="button" class="tipo" data-pz="AISLADORES" style="--c:var(--s3)" aria-pressed="false">Aisladores<em>rotos o quemados</em></button>
+            <button type="button" class="tipo" data-pz="ALAMBRE" style="--c:var(--s1)" aria-pressed="false">Alambre<em>cortado o empalmado</em></button>
+            <button type="button" class="tipo" data-pz="ENERGIZADOR" style="--c:var(--s4)" aria-pressed="false">Energizador<em>el aparato del choque</em></button>
+            <button type="button" class="tipo" data-pz="PUESTA A TIERRA" style="--c:var(--ok)" aria-pressed="false">Puesta a tierra<em>jabalinas y conexión</em></button>
+            <button type="button" class="tipo" data-pz="OTRO" style="--c:var(--line)" aria-pressed="false">Otro<em>contalo abajo</em></button>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="obsCA">¿Qué pasó?</label>
+          <textarea id="obsCA" placeholder="Ej: la batería no tenía carga, se cambió por una nueva"></textarea>
+        </div>
+        <div class="campo">
+          <label>Foto</label>
+          <div class="foto-caja">
+            <img class="miniatura" id="miniArreglo" alt="" hidden>
+            <div class="txt" id="fotoTxtCA">Obligatoria: sacale la foto a lo que se cambió</div>
+          </div>
+          <div class="botones-foto">
+            <button type="button" class="chico" id="btnCamaraCA">Cámara</button>
+            <button type="button" class="chico" id="btnGaleriaCA">Galería</button>
+          </div>
+        </div>
+        <div class="campo" style="margin:0">
+          <label>Ubicación</label>
+          <div class="foto-caja">
+            <div class="txt" id="ubicTxtCA">Obligatoria: se marca con el GPS, parado donde se hizo el trabajo</div>
+            <div class="botones-foto" style="margin-top:10px">
+              <button type="button" class="chico" id="btnUbicCA">Estoy acá</button>
+            </div>
+          </div>
+        </div>
+        <button class="grande" type="submit" style="margin-top:14px">Guardar el arreglo</button>
+      </form>
+
+      <h2 class="sec">Últimos arreglos</h2>
+      <ul class="lista" id="listaArreglos"></ul>
+      <div class="vacio" id="vacioArreglos" hidden>Todavía no se cargó ningún arreglo del cerco.</div>
+    </div>
+
+    <!-- ---- última medición de cada potrero ---- -->
+    <div id="choquePotrero" hidden>
+      <div class="periodos" id="filtroPot" style="margin-top:14px">
+        <button type="button" data-vp="ARREGLAR" aria-pressed="true">Para arreglar</button>
+        <button type="button" data-vp="TODOS" aria-pressed="false">Todos</button>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h2 class="sec" style="margin:0" id="tituloPot">Potreros para ir a arreglar</h2>
+        <div class="leyenda" style="margin-top:10px">
+          <span style="--c:var(--ok)"><i></i>5,5 o más</span>
+          <span style="--c:var(--alerta)"><i></i>5 a 5,4</span>
+          <span style="--c:var(--malo)"><i></i>menos de 5</span>
+        </div>
+      </div>
+      <ul class="lista" id="listaChoquePot"></ul>
+      <div class="vacio" id="vacioChoquePot" hidden>Todavía no hay mediciones cargadas.</div>
+    </div>
+
+    <!-- ---- el kit de cada aparato: placa, aparato, batería y controlador ---- -->
+    <div id="choqueKit" hidden>
+      <div class="card" style="margin-top:12px">
+        <h2 class="sec" style="margin:0">Kit de cada aparato</h2>
+        <div id="resumenKit" class="nota" style="margin-top:6px"></div>
+      </div>
+      <div id="listaKit"></div>
+
+      <form class="card" id="formKit" autocomplete="off" hidden style="margin-top:12px">
+        <h2 class="sec" style="margin:0 0 6px" id="tituloKit">Cambiar una pieza</h2>
+        <div class="pendientes-kit" id="notasKit" style="margin-bottom:12px"></div>
+        <div class="campo">
+          <label for="fechaK">Fecha</label>
+          <input type="date" id="fechaK" required>
+        </div>
+        <div class="campo">
+          <label for="ubicK">Ubicación</label>
+          <input type="text" id="ubicK" readonly>
+        </div>
+        <div class="campo">
+          <label for="placaK">Placa solar (W)</label>
+          <input type="number" id="placaK" step="5" min="0" inputmode="numeric" placeholder="Ej: 150">
+        </div>
+        <div class="campo">
+          <label for="aparatoK">Aparato (joules)</label>
+          <input type="number" id="aparatoK" step="1000" min="0" inputmode="numeric" placeholder="Ej: 18000">
+        </div>
+        <div class="campo">
+          <label for="bateriaK">Batería (Ah)</label>
+          <input type="number" id="bateriaK" step="5" min="0" inputmode="numeric" placeholder="Ej: 150">
+        </div>
+        <div class="campo">
+          <label for="controlK">Controlador de carga (A)</label>
+          <input type="number" id="controlK" step="5" min="0" inputmode="numeric" placeholder="Ej: 20">
+        </div>
+        <div class="campo">
+          <label for="obsK">Qué se cambió / observación</label>
+          <input type="text" id="obsK" placeholder="Ej: se cambió la batería, la vieja no tenía carga">
+        </div>
+        <div id="avisoKit" class="nota" style="margin-top:4px"></div>
+        <button class="grande" type="submit" style="margin-top:14px">Guardar el cambio</button>
+        <button class="chico" type="button" id="cancelKit" style="margin-top:10px">Cancelar</button>
+      </form>
+    </div>
+  </section>
+
   <!-- ============ INFORME ============ -->
   <section id="pantallaInforme" hidden>
-    <div class="card" id="cajaRango" style="margin-top:14px">
+    <div class="periodos" id="tipoInforme" style="margin-top:14px">
+      <button type="button" data-ti="AGUA" aria-pressed="true">Agua</button>
+      <button type="button" data-ti="LIMPIEZA" aria-pressed="false">Limpieza</button>
+      <button type="button" data-ti="CHOQUE" aria-pressed="false" id="tiChoque" hidden>Choque</button>
+    </div>
+    <div class="card" id="cajaRango" style="margin-top:12px">
       <div class="rango">
         <div class="campo" style="margin:0">
           <label for="desde">Desde</label>
@@ -577,6 +853,10 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20c0-7.2 5.2-12.2 12.4-12.2C16.9 15 11.7 20 4.5 20Z"/><path d="M4.5 20c3-3.1 5.3-5.3 8.4-7.3"/></svg>
       Limpieza <span class="cuenta" id="cuentaLimp" hidden>0</span>
     </button>
+    <button type="button" data-pant="Choque" aria-selected="false" id="itemChoque" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5.5 13.5h5l-1 8 8-11h-5l.5-8Z"/></svg>
+      Choque eléctrico <span class="cuenta" id="cuentaChoque" hidden>0</span>
+    </button>
     <button type="button" data-pant="Informe" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-7M12 20V5M17 20v-10"/></svg>
       Informe
@@ -599,13 +879,13 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
 
   var API = "https://script.google.com/macros/s/AKfycbzMwrca1wiIFyp0PRNpN4ZbuehHwIPbkg9l7dQtZ58WbBex6IcPC4otlOBu4cuHT0S1/exec";
 
-  var POTREROS = ["A06","A07","A13","A15A","A15B","A15C","A17","A18A","A18B","A18C","A20A","A20B","A20C",
+  var POTREROS = ["A06","A07","A13","A13A","A13B","A13C","A15","A15A","A15B","A15C","A17","A18","A18A","A18B","A18C","A20A","A20B","A20C",
     "PIQUETE CABALLO","RETIRO","A21","A22","A23","A24","A25","A28","A30","A31","A32","A33","A35","A36","A37",
     "A38","A39","A40","A41","A42","A43","A44","A45","A46","A47","A48","A49","A50","A51","A52","A53",
     "A54","A55","A56","A57",
     "C01A","C01B","C01C","C01D","C02A","C02B","C02C","C02D","C03A","C03B","C03C","C03D",
     "C04A","C04B","C04C","C04D","C05A","C05B","C05C","C05D","C06A","C06B",
-    "C16A","C16B","C18","C19A","C19B"];
+    "C16A","C16B","C18","C19A","C19B","A29/30"];
 
   var TIPOS = ["CAÑO ROTO","BAJA PRESIÓN","PILETA SECA","BOYA ROTA"];
   // Los trabajos de bebedero viajan por el mismo camino que las bajas, pero con estas
@@ -622,11 +902,17 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   var VAR_COLOR = {"CAÑO ROTO":"--s1","BAJA PRESIÓN":"--s2","PILETA SECA":"--s3","BOYA ROTA":"--s4"};
   // además del color, cada tipo tiene su forma en el mapa
   var FORMA = {"CAÑO ROTO":"circulo","BAJA PRESIÓN":"cuadrado","PILETA SECA":"rombo","BOYA ROTA":"triangulo"};
-  var K_AUTOR = "ypoti.autor", K_COLA = "ypoti.cola", K_CACHE = "ypoti.cache";
+  var K_AUTOR = "ypoti.autor", K_COLA = "ypoti.cola", K_CACHE = "ypoti.cache", K_CHOQUE = "ypoti.choque";
   var CENTRO = [-23.314378, -56.699159];
 
   var datos = [], autor = "", ubic = null, tipoSel = "";
   var fotoCarga = "", fotoLimp = "", fotoMarca = "", fotosArreglo = {}, destinoFoto = "carga";
+  var fotoChoque = "", ubicChoque = null, verChoque = "MEDIR", datosChoque = [], choqueTraido = false;
+  var fotoArreglo = "", ubicArreglo = null, piezaSel = "BATERÍA", fotoMedidor = "";
+  var verPot = "ARREGLAR";
+  var queInforme = "AGUA";
+  // La escala es la de la estancia: 5,5 o más bien; de 5 a 5,4 regular; abajo de 5 mal.
+  var KV_BIEN = 5.5, KV_REGULAR = 5;
   var verEstado = "PENDIENTE", verLimp = "FALTA", enLinea = true, sinEnviar = 0;
   var tipoLimpSel = "LIMPIEZA", tipoMarcaSel = "A LIMPIAR", abiertoPot = "";
   var mapa = null, marcador = null, capaSat = null, capaCalle = null, puntoTmp = null, viendoSat = true;
@@ -721,9 +1007,29 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       .then(function(r){ return r.json(); })
       .then(function(j){
         if (!j || !j.ok) throw new Error(j && j.error ? j.error : "no se pudo guardar");
-        if (j.filas){ datos = normalizar(j.filas); guardar(K_CACHE, datos); }
+        if (j.filas){
+          // las respuestas del choque traen las filas del choque, no las del agua
+          if (payload && payload.hoja === "CHOQUE"){ datosChoque = j.filas || []; guardar(K_CHOQUE, datosChoque); }
+          else { datos = normalizar(j.filas); guardar(K_CACHE, datos); }
+        }
         return j;
       });
+  }
+
+  // El histórico del choque es grande, así que se trae solo al entrar a esa pantalla.
+  function traerChoque(){
+    if (choqueTraido) return Promise.resolve(datosChoque);
+    return fetch(API + "?hoja=CHOQUE&t=" + Date.now(), { method:"GET" })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || !j.ok) throw new Error("respuesta rara");
+        datosChoque = j.filas || [];
+        choqueTraido = true;
+        guardar(K_CHOQUE, datosChoque);
+        pintarChoque();
+        return datosChoque;
+      })
+      .catch(function(){ /* sin señal se usa lo guardado en el teléfono */ });
   }
   // ---------- cola que aguanta sin internet ----------
   // Las fotos son pesadas, así que van a la base del navegador (IndexedDB).
@@ -841,9 +1147,9 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   }
 
   // ---------- navegación ----------
-  var TITULOS = { Cargar:"Cargar un problema", Pendientes:"Pendientes", Limpieza:"Limpieza", Informe:"Informe" };
+  var TITULOS = { Cargar:"Cargar un problema", Pendientes:"Pendientes", Limpieza:"Limpieza", Choque:"Choque eléctrico", Informe:"Informe" };
   function irA(nombre){
-    ["Cargar","Pendientes","Limpieza","Informe"].forEach(function(n){ $("pantalla"+n).hidden = (n!==nombre); });
+    ["Cargar","Pendientes","Limpieza","Choque","Informe"].forEach(function(n){ $("pantalla"+n).hidden = (n!==nombre); });
     $("tituloPant").textContent = TITULOS[nombre] || nombre;
     var bs = document.querySelectorAll("nav.lateral button[data-pant]");
     for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-selected", String(bs[i].getAttribute("data-pant")===nombre));
@@ -851,6 +1157,12 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     window.scrollTo(0,0);
     if (nombre==="Pendientes") pintarTrabajos();
     if (nombre==="Limpieza") pintarLimpieza();
+    if (nombre==="Choque"){
+      $("fechaC").value = $("fechaC").value || hoyISO();
+      $("fechaCP").value = $("fechaCP").value || hoyISO();
+      $("fechaCA").value = $("fechaCA").value || hoyISO();
+      pintarChoque(); traerChoque();
+    }
     if (nombre==="Informe") pintarInforme();
   }
 
@@ -969,6 +1281,26 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   }
 
   // Borrar es solo de Juan: los demás cargan y marcan arreglado, pero no borran.
+  // "A 50" y "A50" son el mismo potrero: al comparar no miramos los espacios, y al
+  // guardar usamos la forma de la lista, así deja de haber dos nombres para lo mismo.
+  function clavePot(x){ return String(x||"").toUpperCase().replace(/\s+/g,""); }
+  function potOficial(x){
+    var k = clavePot(x);
+    for (var i=0;i<POTREROS.length;i++) if (clavePot(POTREROS[i]) === k) return POTREROS[i];
+    return String(x||"").trim().toUpperCase();
+  }
+
+  // El choque lo cargan Fabio, Evaristo y Juan.
+  // El área de choque se prende cuando la planilla tenga su pestaña: hasta entonces,
+  // apagada, para que una carga de choque no caiga por error entre las bajas de agua.
+  var CHOQUE_LISTO = true;
+  function puedeChoque(){
+    if (!CHOQUE_LISTO) return false;
+    var a = String(autor || "").toLowerCase();
+    return a.indexOf("paranderi") !== -1 || a.indexOf("gavilan") !== -1
+        || a.indexOf("gabilan") !== -1 || a.indexOf("ocampos") !== -1;
+  }
+
   function puedeBorrar(){
     return String(autor || "").toLowerCase().indexOf("paranderi") !== -1;
   }
@@ -1506,10 +1838,549 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   function pintarLimpieza(){
     $("limpFalta").hidden   = (verLimp !== "FALTA");
     $("limpCargar").hidden  = (verLimp !== "CARGAR");
+    $("limpHoy").hidden     = (verLimp !== "HOY");
     $("limpPotrero").hidden = (verLimp !== "POTRERO");
-    if (verLimp === "FALTA"){ pintarHoy(); pintarFalta(); }
+    if (verLimp === "FALTA") pintarFalta();
+    else if (verLimp === "HOY") pintarHoy();
     else if (verLimp === "POTRERO") pintarPorPotrero();
   }
+
+  // ---------- choque eléctrico ----------
+  function choqueVivas(){
+    return (datosChoque || []).filter(function(f){ return f.ESTADO !== "BORRADO"; });
+  }
+  function mediciones(){
+    return choqueVivas().filter(function(f){ return f.TIPO !== "PROBLEMA" && f.TIPO !== "ARREGLO"; });
+  }
+  function problemasChoque(){
+    return choqueVivas().filter(function(f){ return f.TIPO === "PROBLEMA" && f.ESTADO !== "RESUELTO"; });
+  }
+  function colorKv(kv){
+    var v = parseFloat(kv);
+    if (isNaN(v)) return "--line";
+    if (v >= KV_BIEN) return "--ok";
+    if (v >= KV_REGULAR) return "--alerta";
+    return "--malo";
+  }
+  function kvTexto(f){
+    var t = String(f.KV || "").replace(".", ",") + " kV";
+    if (String(f.AMPERIOS || "") !== "") t += " · " + String(f.AMPERIOS).replace(".", ",") + " A";
+    return t;
+  }
+
+  function pintarChoque(){
+    $("choqueMedir").hidden    = (verChoque !== "MEDIR");
+    $("choqueProblema").hidden = (verChoque !== "PROBLEMA");
+    $("choquePotrero").hidden  = (verChoque !== "POTRERO");
+    $("choqueArreglo").hidden  = (verChoque !== "ARREGLO");
+    $("choqueKit").hidden      = (verChoque !== "KIT");
+    if (verChoque !== "KIT") $("formKit").hidden = true;
+    if (verChoque === "MEDIR") pintarChoqueHoy();
+    else if (verChoque === "PROBLEMA") pintarChoqueProb();
+    else if (verChoque === "ARREGLO") pintarArreglos();
+    else if (verChoque === "KIT") pintarKit();
+    else pintarChoquePot();
+    var np = problemasChoque().length;
+    var b = $("cuentaChoque"); b.textContent = np; b.hidden = (np === 0);
+  }
+
+  function pintarChoqueHoy(){
+    var hoy = hoyISO();
+    var hechas = mediciones().filter(function(f){ return corta2(f.FECHA) === hoy; })
+                             .sort(function(a,b){ return String(b.ID).localeCompare(String(a.ID)); });
+    var html = "";
+    for (var i=0;i<hechas.length;i++){
+      var f = hechas[i];
+      html += '<li><div class="item" style="--c:var('+colorKv(f.KV)+')">'
+            +   '<div class="fila1"><span class="pot">'+esc(f.POTRERO)+'</span>'
+            +     '<time>'+esc(kvTexto(f))+'</time></div>'
+            +   (f.OBSERVACION ? '<div class="obs">'+esc(f.OBSERVACION)+'</div>' : '')
+            +   '<div class="obs">Cargado por '+esc(f.CARGADO_POR||"—")+'</div>'
+            + '</div></li>';
+    }
+    $("listaChoqueHoy").innerHTML = html;
+    $("vacioChoqueHoy").hidden = hechas.length > 0;
+  }
+
+  function pintarChoqueProb(){
+    var filas = problemasChoque().slice().sort(function(a,b){
+      return String(a.FECHA).localeCompare(String(b.FECHA));
+    });
+    var html = "";
+    for (var i=0;i<filas.length;i++){
+      var f = filas[i];
+      var mapa = (f.LAT && f.LON)
+        ? '<a class="chico" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+esc(f.LAT)+','+esc(f.LON)+'">Cómo llegar</a>'
+        : '<span class="chico apagado">Sin ubicación</span>';
+      var foto = f.FOTO ? '<div class="fotos"><a href="'+esc(f.FOTO)+'" target="_blank" rel="noopener"><img src="'+esc(f.FOTO)+'" alt="Foto del problema" loading="lazy"><span>Problema</span></a></div>' : '';
+      html += '<li><div class="item" style="--c:var(--malo)">'
+            +   '<div class="fila1"><span class="pot">'+esc(f.POTRERO)+'</span>'
+            +     '<time>'+esc(corta(f.FECHA))+'</time></div>'
+            +   (f.OBSERVACION ? '<div class="obs">'+esc(f.OBSERVACION)+'</div>' : '')
+            +   '<div class="obs">Cargado por '+esc(f.CARGADO_POR||"—")+'</div>'
+            +   foto
+            +   '<button class="grande hecho" type="button" data-cfix="'+esc(f.ID)+'">Ya lo arreglé</button>'
+            +   '<div class="acc">'+mapa+'</div>'
+            + '</div></li>';
+    }
+    $("listaChoqueProb").innerHTML = html;
+    $("vacioChoqueProb").hidden = filas.length > 0;
+  }
+
+  function arreglosChoque(){
+    return choqueVivas().filter(function(f){ return f.TIPO === "ARREGLO"; })
+      .sort(function(a,b){ return String(b.FECHA).localeCompare(String(a.FECHA)); });
+  }
+
+  // ---------- el kit de cada aparato ----------
+  // Cada puesto tiene cuatro piezas y tienen que hacer juego: si la placa queda chica
+  // para el aparato, o la batería no aguanta, el cerco baja aunque esté todo "andando".
+  // Esto arranca con el cuadro que ya tenía Juan y se va actualizando cuando se cambia algo.
+  var KIT_BASE = [
+    { u:"A15",          placa:150, aparato:12000, bateria:105, control:10, obs:"Batería estacionaria, le llegó la hora después de un año" },
+    { u:"A22",          placa:100, aparato:12000, bateria:150, control:10, obs:"La batería no funciona" },
+    { u:"A31",          placa:150, aparato:12000, bateria:100, control:20, obs:"Baterías no estacionarias" },
+    { u:"C2B",          placa:150, aparato:18000, bateria:100, control:20, obs:"El monitor no prende y no se desconecta con el control" },
+    { u:"C2C",          placa:100, aparato:18000, bateria:165, control:10, obs:"Baterías no estacionarias" },
+    { u:"RETIRO 2",     placa:0,   aparato:18000, bateria:0,   control:0,  obs:"Conectado a la casa, lo ideal es pasarlo a panel solar" },
+    { u:"CONFI. VIEJO", placa:100, aparato:18000, bateria:100, control:30, obs:"Baterías no estacionarias" },
+    { u:"CONFI. NUEVO", placa:100, aparato:12000, bateria:150, control:20, obs:"Baterías no estacionarias" }
+  ];
+
+  var BAT_MINIMA = 150;      // Ah
+  var CTRL_MINIMO = 10;      // A
+
+  function placaQueNecesita(ap){ return (ap >= 18000) ? 150 : 100; }
+
+  // Devuelve el kit de cada ubicación: el cuadro de base, pisado por lo último que se cargó.
+  function kitsDe(){
+    var m = {}, i;
+    for (i=0;i<KIT_BASE.length;i++){
+      var b = KIT_BASE[i];
+      m[b.u] = { u:b.u, placa:b.placa, aparato:b.aparato, bateria:b.bateria,
+                 control:b.control, obs:b.obs, fecha:"", autor:"" };
+    }
+    var filas = datosChoque.filter(function(f){ return String(f.TIPO||"").toUpperCase() === "KIT"; });
+    filas.sort(function(a,b){ return String(a.FECHA||"") < String(b.FECHA||"") ? -1 : 1; });
+    for (i=0;i<filas.length;i++){
+      var f = filas[i], u = String(f.POTRERO||"").trim().toUpperCase();
+      if (!u) continue;
+      var k = m[u] || { u:u, placa:0, aparato:0, bateria:0, control:0, obs:"", fecha:"", autor:"" };
+      if (f.PLACA !== "" && f.PLACA !== undefined && f.PLACA !== null) k.placa = Number(f.PLACA)||0;
+      if (f.APARATO !== "" && f.APARATO !== undefined && f.APARATO !== null) k.aparato = Number(f.APARATO)||0;
+      if (f.BATERIA !== "" && f.BATERIA !== undefined && f.BATERIA !== null) k.bateria = Number(f.BATERIA)||0;
+      if (f.CONTROLADOR !== "" && f.CONTROLADOR !== undefined && f.CONTROLADOR !== null) k.control = Number(f.CONTROLADOR)||0;
+      if (f.OBSERVACION) k.obs = f.OBSERVACION;
+      k.fecha = f.FECHA || k.fecha; k.autor = f.CARGADO_POR || k.autor;
+      m[u] = k;
+    }
+    var salida = [];
+    for (var u2 in m) if (m.hasOwnProperty(u2)) salida.push(m[u2]);
+    salida.sort(function(a,b){ return a.u < b.u ? -1 : 1; });
+    return salida;
+  }
+
+  // Revisa si las piezas hacen juego. Devuelve el estado de cada una y por qué.
+  function revisarKit(k){
+    var r = { placa:"ok", aparato:"ok", bateria:"ok", control:"ok", notas:[] };
+    if (!k.aparato){
+      r.aparato = "falta"; r.notas.push(["falta", "Falta cargar qué aparato tiene"]);
+    }
+    if (!k.placa){
+      r.placa = "falta";
+      r.notas.push(["falta", "Sin placa solar: anda enchufado, conviene pasarlo a panel"]);
+    } else if (k.aparato){
+      var need = placaQueNecesita(k.aparato);
+      if (k.placa < need){
+        r.placa = "mal";
+        r.notas.push(["mal", "La placa de " + k.placa + " W queda chica: un aparato de "
+          + miles(k.aparato) + " J pide " + need + " W"]);
+      }
+    }
+    if (!k.bateria){
+      r.bateria = "falta"; r.notas.push(["falta", "Falta cargar la batería"]);
+    } else if (k.bateria < BAT_MINIMA){
+      r.bateria = "mal";
+      r.notas.push(["mal", "La batería de " + k.bateria + " Ah queda chica: para aguantar "
+        + "los días nublados hace falta " + BAT_MINIMA + " Ah"]);
+    }
+    if (!k.control){
+      r.control = "falta"; r.notas.push(["falta", "Falta cargar el controlador de carga"]);
+    } else if (k.control < CTRL_MINIMO){
+      r.control = "mal";
+      r.notas.push(["mal", "El controlador de " + k.control + " A queda chico"]);
+    } else if (k.placa >= 150 && k.control < 20){
+      r.control = "avisar";
+      r.notas.push(["avisar", "Con placa de " + k.placa + " W el controlador de " + k.control
+        + " A va justo: lo bueno sería de 20 A"]);
+    }
+    r.estado = "ok";
+    for (var i=0;i<r.notas.length;i++){
+      if (r.notas[i][0] === "mal"){ r.estado = "mal"; break; }
+      r.estado = (r.notas[i][0] === "falta") ? "falta" : "avisar";
+    }
+    return r;
+  }
+
+  function colorEstadoKit(e){
+    if (e === "mal") return "var(--malo)";
+    if (e === "avisar" || e === "falta") return "var(--alerta)";
+    return "var(--ok)";
+  }
+
+  function miles(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+  var kitAbierto = null;
+
+  function pintarKit(){
+    var kits = kitsDe(), filas = "", mal = 0, avisos = 0;
+    for (var i=0;i<kits.length;i++){
+      var k = kits[i], r = revisarKit(k);
+      if (r.estado === "mal") mal++;
+      else if (r.estado !== "ok") avisos++;
+      filas += '<tr data-kit="' + esc(k.u) + '" aria-selected="' + (kitAbierto === k.u) + '">'
+             +   '<td>' + esc(k.u) + '</td>'
+             +   celda(k.placa, r.placa)
+             +   celda(k.aparato ? miles(k.aparato) : 0, r.aparato)
+             +   celda(k.bateria, r.bateria)
+             +   celda(k.control, r.control)
+             + '</tr>';
+    }
+    $("listaKit").innerHTML =
+        '<table class="cuadro"><thead><tr><th>Ubicación</th><th>Placa W</th>'
+      + '<th>Aparato J</th><th>Bat. Ah</th><th>Contr. A</th></tr></thead>'
+      + '<tbody>' + filas + '</tbody></table>';
+    var res = kits.length - mal - avisos;
+    $("resumenKit").textContent = res + " de " + kits.length + " hacen juego"
+      + (mal ? " · " + mal + " con piezas que no cierran" : "")
+      + (avisos ? " · " + avisos + " para mirar" : "")
+      + ". Tocá una fila para ver el detalle.";
+  }
+
+  // lo que no cierra en la ubicación que se está mirando
+  function notasKit(k){
+    var r = revisarKit(k), h = "";
+    for (var j=0;j<r.notas.length;j++){
+      h += '<div style="--c:' + colorEstadoKit(r.notas[j][0]) + '">' + esc(r.notas[j][1]) + '</div>';
+    }
+    if (!h) h = '<div style="--c:var(--ok)">Las cuatro piezas hacen juego.</div>';
+    if (k.obs) h += '<div style="--c:var(--line)">' + esc(k.obs) + '</div>';
+    return h;
+  }
+
+  function celda(val, estado){
+    var c = (estado === "ok") ? "" : ' class="' + estado + '"';
+    return '<td' + c + '>' + (val ? esc(String(val)) : "—") + '</td>';
+  }
+
+  var kitEditando = null;
+
+  function abrirFormKit(u){
+    var kits = kitsDe(), k = null;
+    for (var i=0;i<kits.length;i++) if (kits[i].u === u) k = kits[i];
+    if (!k) return;
+    kitEditando = u; kitAbierto = u; pintarKit();
+    $("tituloKit").textContent = u + (k.fecha ? " · último cambio el " + corta(k.fecha) : "");
+    $("notasKit").innerHTML = notasKit(k);
+    $("fechaK").value = hoyISO();
+    $("ubicK").value = u;
+    $("placaK").value = k.placa || "";
+    $("aparatoK").value = k.aparato || "";
+    $("bateriaK").value = k.bateria || "";
+    $("controlK").value = k.control || "";
+    $("obsK").value = "";
+    $("formKit").hidden = false;
+    avisarFormKit();
+    $("formKit").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  // mientras escribe, le va diciendo si lo que puso hace juego
+  function avisarFormKit(){
+    var k = { u:kitEditando,
+              placa:Number($("placaK").value)||0, aparato:Number($("aparatoK").value)||0,
+              bateria:Number($("bateriaK").value)||0, control:Number($("controlK").value)||0 };
+    var r = revisarKit(k), t = "";
+    for (var i=0;i<r.notas.length;i++) t += (t ? " · " : "") + r.notas[i][1];
+    $("avisoKit").textContent = t || "Así las cuatro piezas hacen juego.";
+    $("avisoKit").style.color = (r.estado === "mal") ? "var(--malo)"
+                              : (r.estado === "ok" ? "var(--ok)" : "var(--alerta)");
+  }
+
+  function pintarArreglos(){
+    var filas = arreglosChoque(), html = "";
+    for (var i=0;i<filas.length && i<30;i++){
+      var f = filas[i];
+      var mapa = (f.LAT && f.LON)
+        ? '<a class="chico" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+esc(f.LAT)+','+esc(f.LON)+'">Cómo llegar</a>'
+        : '<span class="chico apagado">Sin ubicación</span>';
+      var foto = f.FOTO ? '<div class="fotos"><a href="'+esc(f.FOTO)+'" target="_blank" rel="noopener"><img src="'+esc(f.FOTO)+'" alt="Foto del arreglo" loading="lazy"><span>Arreglo</span></a></div>' : '';
+      html += '<li><div class="item" style="--c:var(--accent)">'
+            +   '<div class="fila1"><span class="pot">'+esc(f.POTRERO)+'</span>'
+            +     '<time>'+esc(corta(f.FECHA))+'</time></div>'
+            +   '<div class="tip" style="color:var(--accent)">'+esc(f.PIEZA || "Arreglo")+'</div>'
+            +   (f.OBSERVACION ? '<div class="obs">'+esc(f.OBSERVACION)+'</div>' : '')
+            +   '<div class="obs">Lo hizo '+esc(f.CARGADO_POR||"—")+'</div>'
+            +   foto
+            +   '<div class="acc">'+mapa+'</div>'
+            + '</div></li>';
+    }
+    $("listaArreglos").innerHTML = html;
+    $("vacioArreglos").hidden = filas.length > 0;
+  }
+
+  function pintarChoquePot(){
+    var ultima = {};
+    var ms = mediciones();
+    for (var i=0;i<ms.length;i++){
+      var f = ms[i], k = clavePot(f.POTRERO);
+      if (!ultima[k] || String(f.FECHA) >= String(ultima[k].FECHA)) ultima[k] = f;
+    }
+    var lista = [];
+    for (var k2 in ultima) lista.push(ultima[k2]);
+    // primero los peores, que son los que hay que ir a ver
+    lista.sort(function(a,b){ return (parseFloat(a.KV)||0) - (parseFloat(b.KV)||0); });
+
+    var paraArreglar = (verPot === "ARREGLAR");
+    if (paraArreglar){
+      lista = lista.filter(function(x){
+        var v = parseFloat(x.KV);
+        return !isNaN(v) && v < KV_BIEN;
+      });
+    }
+    $("tituloPot").textContent = paraArreglar
+      ? "Potreros para ir a arreglar" : "Última medición de cada potrero";
+
+    var hoy = hoyISO(), html = "";
+    for (var j=0;j<lista.length;j++){
+      var x = lista[j];
+      var dd = diasEntre(corta2(x.FECHA), hoy);
+      html += '<li><div class="item" style="--c:var('+colorKv(x.KV)+')">'
+            +   '<div class="fila1"><span class="pot">'+esc(x.POTRERO)+'</span>'
+            +     '<time>'+(dd === 0 ? "hoy" : (dd === 1 ? "ayer" : "hace "+dd+" días"))+'</time></div>'
+            +   '<div class="tip" style="color:var('+colorKv(x.KV)+')">'+esc(kvTexto(x))+'</div>'
+            +   '<div class="obs">Lo midió '+esc(x.CARGADO_POR||"—")+'</div>'
+            +   (paraArreglar
+                 ? '<button class="grande hecho" type="button" data-arr="'+esc(x.POTRERO)+'">Lo fui a arreglar</button>'
+                 : '')
+            + '</div></li>';
+    }
+    $("listaChoquePot").innerHTML = html;
+    $("vacioChoquePot").hidden = lista.length > 0;
+    $("vacioChoquePot").textContent = paraArreglar
+      ? "Ningún potrero quedó abajo de 5,5 kV en la última medición."
+      : "Todavía no hay mediciones cargadas.";
+  }
+
+
+  // ---------- informe del choque ----------
+  function diasEntre(a, b){
+    var d1 = new Date(a + "T00:00:00"), d2 = new Date(b + "T00:00:00");
+    return Math.round((d2 - d1) / 86400000);
+  }
+
+  var promChoque = {}, mapaChq = null, capaChq = null;
+
+  function htmlInformeChoque(desde, hasta){
+    var hoy = hoyISO();
+    var ms = mediciones();
+    var dentro = ms.filter(function(f){
+      var d = corta2(f.FECHA);
+      return d >= desde && d <= hasta;
+    });
+
+    var dias = {}, porPot = {}, rojas = 0;
+    for (var i=0;i<dentro.length;i++){
+      var f = dentro[i], kv = parseFloat(f.KV), k = clavePot(f.POTRERO);
+      dias[corta2(f.FECHA)] = true;
+      if (isNaN(kv)) continue;
+      if (kv < KV_REGULAR) rojas++;
+      if (!porPot[k]) porPot[k] = { nombre:f.POTRERO, suma:0, n:0, min:kv };
+      porPot[k].suma += kv; porPot[k].n++;
+      if (kv < porPot[k].min) porPot[k].min = kv;
+    }
+    var nDias = 0; for (var d1 in dias) nDias++;
+    var nPot = 0; for (var d2 in porPot) nPot++;
+
+    // queda guardado para pintar el mapa apenas se arme el informe
+    promChoque = {};
+    for (var pk in porPot) promChoque[pk] = porPot[pk].suma / porPot[pk].n;
+
+    var kms = kmCircuitos(), kmTot = 0, kmFilas = "";
+    for (var q=0;q<kms.length;q++){
+      kmTot += kms[q].km;
+      kmFilas += '<div class="fila" data-circ="' + esc(kms[q].c) + '" style="--c:'
+              +      colorCircuito(kms[q].c) + '">'
+              +    '<span class="nom">' + esc(nombreCircuito(kms[q].c)) + '</span>'
+              +    '<span class="pista"><span class="llena" style="width:'
+              +      Math.round(kms[q].km * 100 / kms[0].km) + '%"></span></span>'
+              +    '<span class="val">' + String(Math.round(kms[q].km*10)/10).replace(".", ",") + ' km</span>'
+              +  '</div>';
+    }
+
+    var h = '<div class="card" style="margin-top:14px"><h2 class="sec" style="margin:0">Mapa del choque</h2>'
+          +   '<div class="periodos" id="vistaMapaChoque">'
+          +     '<button type="button" data-vm="VOLTAJE" aria-pressed="true">Por voltaje</button>'
+          +     '<button type="button" data-vm="CIRCUITO" aria-pressed="false">Por aparato</button>'
+          +   '</div>'
+          +   '<canvas class="lienzo-mapa" id="mapaChoque"></canvas>'
+          +   '<p class="pie-mapa" id="pieChoque">Tocá un potrero para ver su dato.</p>'
+          +   '<div class="leyenda" id="leyendaMapaChoque" style="margin-top:10px">'
+          +     '<span style="--c:var(--ok)"><i></i>5,5 o más</span>'
+          +     '<span style="--c:var(--alerta)"><i></i>5 a 5,4</span>'
+          +     '<span style="--c:var(--malo)"><i></i>menos de 5</span>'
+          +     '<span style="--c:var(--surface-2)"><i></i>sin medir</span>'
+          +   '</div>'
+          +   '<p class="mapa-nota" id="notaMapaChoque" style="padding:8px 0 0;margin:0">Es el cercado eléctrico de la estancia: '
+          +     String(Math.round(kmTot)) + ' km. Cada tramo va del color del voltaje del potrero que cierra.</p>'
+          +   '<div id="kmPorAparato" hidden>'
+          +     '<h2 class="sec">Kilómetros por aparato</h2>'
+          +     '<div class="rank">' + kmFilas + '</div>'
+          +   '</div>'
+          +   '</div>'
+          + '<div class="card"><div class="tiles" style="margin-top:0">'
+          +   '<div class="tile"><b>'+dentro.length+'</b><span>Mediciones</span></div>'
+          +   '<div class="tile"><b>'+nDias+'</b><span>Días de recorrida</span></div>'
+          +   '<div class="tile"><b>'+nPot+'</b><span>Potreros medidos</span></div>'
+          +   '<div class="tile"><b>'+(dentro.length ? Math.round(rojas*100/dentro.length) : 0)+'%</b><span>Abajo de 5 kV</span></div>'
+          + '</div></div>';
+
+    // promedio por potrero: los peores primero
+    var lista = [];
+    for (var k2 in porPot){
+      var x = porPot[k2];
+      lista.push({ nombre:x.nombre, prom: x.suma/x.n, min:x.min, n:x.n });
+    }
+    lista.sort(function(a,b){ return a.prom - b.prom; });
+
+    if (lista.length){
+      var tope = Math.max(7, lista[lista.length-1].prom);
+      h += '<div class="card"><h2 class="sec" style="margin:0">Promedio por potrero</h2><div class="rank">';
+      var peores = lista.slice(0, 5);
+      var mejores = lista.slice(Math.max(peores.length, lista.length - 5));
+      for (var j=0;j<peores.length;j++) h += barraChoque(peores[j], tope);
+      if (mejores.length){
+        h += '<div class="corte">Los mejores</div>';
+        for (var j2=0;j2<mejores.length;j2++) h += barraChoque(mejores[j2], tope);
+      }
+      h += '</div></div>';
+    } else {
+      h += '<div class="vacio">No hay mediciones en este período.</div>';
+    }
+
+    // hace cuánto que no se mide cada potrero, mirando todo el historial
+    var ultima = {};
+    for (var m=0;m<ms.length;m++){
+      var g = ms[m], kk = clavePot(g.POTRERO), fe = corta2(g.FECHA);
+      if (!ultima[kk] || fe > ultima[kk].fecha) ultima[kk] = { nombre:g.POTRERO, fecha:fe };
+    }
+    var faltan = [];
+    for (var k3 in ultima){
+      var u = ultima[k3], dd = diasEntre(u.fecha, hoy);
+      if (dd >= 30) faltan.push({ nombre:u.nombre, fecha:u.fecha, dias:dd });
+    }
+    faltan.sort(function(a,b){ return b.dias - a.dias; });
+
+    // los arreglos que se hicieron en el período, contados por pieza
+    var arr = choqueVivas().filter(function(f){
+      var d = corta2(f.FECHA);
+      return f.TIPO === "ARREGLO" && d >= desde && d <= hasta;
+    });
+    if (arr.length){
+      var porPieza = {};
+      for (var a=0;a<arr.length;a++){
+        var pz = String(arr[a].PIEZA || "Otro");
+        porPieza[pz] = (porPieza[pz] || 0) + 1;
+      }
+      var piezas = [];
+      for (var pz2 in porPieza) piezas.push({ nombre:pz2, n:porPieza[pz2] });
+      piezas.sort(function(x,y){ return y.n - x.n; });
+
+      h += '<div class="card"><h2 class="sec" style="margin:0">Arreglos del período</h2>'
+         + '<div class="tiles" style="margin-top:10px">'
+         +   '<div class="tile"><b>'+arr.length+'</b><span>Trabajos hechos</span></div>'
+         +   '<div class="tile"><b>'+piezas.length+'</b><span>Clases de arreglo</span></div>'
+         + '</div><div class="renglones">';
+      for (var q2=0;q2<piezas.length;q2++){
+        h += '<div class="fila"><span class="nom" style="flex:1">'+esc(piezas[q2].nombre)+'</span>'
+           + '<span class="dia" style="color:var(--accent)">'+piezas[q2].n+'</span></div>';
+      }
+      h += '</div></div>';
+    }
+
+    if (faltan.length){
+      h += '<div class="card"><h2 class="sec" style="margin:0">Sin medir hace más de un mes</h2><div class="renglones">';
+      for (var q=0;q<faltan.length;q++){
+        h += '<div class="fila"><span class="nom">'+esc(faltan[q].nombre)+'</span>'
+           + '<span class="txt">última el '+esc(corta(faltan[q].fecha))+'</span>'
+           + '<span class="dia">'+faltan[q].dias+' días</span></div>';
+      }
+      h += '</div></div>';
+    }
+
+    return h;
+  }
+
+  var vistaMapaChoque = "VOLTAJE";
+
+  function pintarMapaChoque(){
+    var cv = document.getElementById("mapaChoque");
+    if (!cv) return;
+    function valor(pots){
+      var suma = 0, n = 0;
+      for (var i=0;i<pots.length;i++){
+        var v = promChoque[clavePot(pots[i])];
+        if (v !== undefined){ suma += v; n++; }
+      }
+      return n ? suma/n : null;
+    }
+    function color(v){
+      if (v >= KV_BIEN) return "#2f7d4f";
+      if (v >= KV_REGULAR) return "#d9a300";
+      return "#c0392b";
+    }
+    function texto(v){
+      return v === null ? " · sin medir"
+                        : (" · " + (Math.round(v*10)/10).toString().replace(".", ",") + " kV");
+    }
+    var modo = (vistaMapaChoque === "CIRCUITO") ? "CIRCUITO" : true;
+    dibujarMapa(cv, valor, color, texto, null, modo);
+    cv.onclick = function(ev){ tocarMapa(cv, ev, "pieChoque"); };
+    setTimeout(function(){ dibujarMapa(cv, valor, color, texto, null, modo); }, 150);
+
+    var leyenda = $("leyendaMapaChoque"), nota = $("notaMapaChoque"), kms = $("kmPorAparato");
+    if (vistaMapaChoque === "CIRCUITO"){
+      var ley = "";
+      for (var ci=0; ci<ORDEN_CIRCUITOS.length; ci++){
+        var cc = ORDEN_CIRCUITOS[ci];
+        ley += '<span style="--c:' + colorCircuito(cc) + '"><i></i>' + esc(nombreCircuito(cc)) + '</span>';
+      }
+      leyenda.innerHTML = ley;
+      nota.textContent = circuitoElegido
+        ? ("Se está mirando solo el " + nombreCircuito(circuitoElegido) + ". Tocalo de nuevo en la lista para ver todos.")
+        : "Cada color es un aparato. Tocá uno en la lista de abajo para verlo solo.";
+      kms.hidden = false;
+    } else {
+      leyenda.innerHTML = '<span style="--c:var(--ok)"><i></i>5,5 o más</span>'
+        + '<span style="--c:var(--alerta)"><i></i>5 a 5,4</span>'
+        + '<span style="--c:var(--malo)"><i></i>menos de 5</span>'
+        + '<span style="--c:var(--surface-2)"><i></i>sin medir</span>';
+      nota.textContent = "Es el cercado eléctrico de la estancia. Cada tramo va del color del voltaje del potrero que cierra.";
+      kms.hidden = true;
+    }
+  }
+
+  function barraChoque(x, tope){
+    var prom = Math.round(x.prom*10)/10;
+    var ancho = Math.max(4, Math.min(100, Math.round(prom*100/tope)));
+    var c = "var(" + colorKv(prom) + ")";
+    return '<div class="fila" style="--c:'+c+'">'
+         +   '<span class="nom">'+esc(x.nombre)+'</span>'
+         +   '<span class="pista"><span class="llena" style="width:'+ancho+'%"></span></span>'
+         +   '<span class="val">'+String(prom).replace(".", ",")+' kV</span>'
+         + '</div>';
+  }
+
+  function corta2(f){ return String(f || "").replace(/^'/, "").slice(0,10); }
 
   // ---------- informe ----------
   // El período sale siempre de los dos casilleros de fecha. Los atajos solo los completan.
@@ -1585,56 +2456,373 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
 
   // Mapa del informe: cada baja del período marcada con el color de su problema.
   var mapaInf = null, capaMarcas = null;
-  function pintarMapaInforme(filas){
-    var cont = document.getElementById("mapaInforme");
-    if (!cont) return;
-    var conPunto = filas.filter(function(f){ return f.LAT && f.LON; });
-    if (!window.L || !conPunto.length){
-      cont.style.display = "none";
-      return;
+  // Dibujo de los potreros de Ypoti (sale del mapa del ControlPasto, el mismo que usa
+  // el app de manejo). Las coordenadas van de a pares y sumadas, para que ocupe poco.
+  var MAPA_YPOTI = [{"n":"Ypoti","c":"ypoti_limite","a":6078.08,"p":[],"g":[[-5674477,-2330540,259,25,80,14,37,-1,1560,166,519,58,780,116,299,52,1356,217,1847,321,-2,-80,12,-120,-8,-48,-28,-26,12,-30,-38,-7,19,-37,33,-108,-19,-32,-6,-66,-28,-86,34,-109,1,-45,-12,-36,9,-27,-45,-50,12,-27,-7,-44,-9,-10,4,-16,-12,-14,1,-15,-50,-81,-6,1,-44,-72,-46,-48,-11,-18,0,-45,-14,-1,-9,-63,15,-37,26,-89,31,-78,13,-92,-17,-70,18,-66,-208,-280,-18,-5,-7,-21,28,-21,-50,-66,-6,-56,0,-52,7,-53,22,-76,13,-67,-9,-53,28,-110,1,-68,16,-84,44,-126,22,-93,29,-90,29,-132,13,-87,41,-190,10,-96,0,-79,-40,-221,10,-169,-29,-202,15,-147,21,-110,-20,-106,0,-128,31,-142,10,-115,-15,-115,-114,-257,-74,-142,-64,-170,-49,-183,0,-156,-20,-44,-20,-4,-11,-31,1,-19,13,-49,-41,-59,-7,-22,8,-29,3,-39,-9,-62,2,-47,-42,-1,-34,-15,22,-26,-21,-23,-19,-4,-17,-15,-9,-27,-3,-41,-31,-7,-17,-25,-14,-40,-9,-4,-30,-30,-19,-59,0,-55,-24,-40,-6,-39,-12,-31,8,-50,2,-33,-23,-43,23,-136,-22,-18,5,-21,-11,-45,-22,-30,-20,-7,-34,-32,24,-19,-3,-27,-14,-10,-14,-19,-24,-18,-20,-32,0,-40,17,-22,-6,-34,7,-22,-11,-51,-2,-56,4,-32,-15,-63,-29,-75,-14,-66,9,-43,-15,-6,-12,-14,-24,-48,-2,-48,13,-35,-8,-26,-21,-36,-3,-36,23,-59,-8,-99,-28,-119,0,-130,-109,29,-85,44,-48,1,-2,-28,93,-145,-144,-120,-175,-95,-96,50,-16,-78,-81,-21,-182,102,-36,93,-79,-75,-32,-92,56,-77,-31,-20,-84,-22,31,-70,-29,-92,-78,-17,-65,5,12,-81,-20,-58,-49,-98,-157,-20,113,-50,48,-109,-51,-36,-232,50,-74,-106,84,-183,-83,-32,13,-65,-61,-88,-70,-27,29,-74,20,-100,-67,-50,-7,-91,-98,-109,-128,41,-64,9,-140,11,9,203,-10,153,-115,94,-10,245,-105,94,-93,67,-127,35,-44,-42,-155,103,-28,-22,-89,127,20,74,-102,61,-45,44,-4,20,-59,101,-57,57,-63,-27,-15,62,-52,50,-45,-5,-29,-41,-74,-20,-49,24,-16,50,-76,128,0,46,-35,-13,-74,2,-57,14,-32,12,0,29,-69,34,-41,-26,-65,84,-64,26,-99,31,-50,60,-115,105,-121,41,-149,9,-47,194,-69,96,-59,39,-102,50,-61,74,-43,227,-97,67,-86,148,-61,83,-136,270,-82,138,-79,154,-27,92,-21,179,-12,151,3,165,-50,49,-35,46,-27,103,3,135,47,111,-32,129,-27,76,-29,67,-3,138,14,81,35,83,-50,78,15,89,11,44,-73,78,0,75,14,76,-82,140,-7,401,63,231,-67,183,36,361,-85,228,48,115,4,283,-40,132,137,215,-6,88,-83,190,-65,178,13,142,91,102,13,172,-17,188,-25,150,8,111,14,47,-31,94,88,72,69,30,51,46]]},{"n":"C19B","c":"ypoti","a":69.37,"p":["C19B"],"g":[[-5668479,-2330605,-40,899,718,124,-23,-230,23,-124,0,-23,-30,-219,17,-192,-24,-109,-389,-79,-252,-47]]},{"n":"C18","c":"ypoti","a":88.74,"p":["C18"],"g":[[-5668893,-2330717,7,29,162,29,239,53,229,42,419,85,-6,-31,5,-26,-14,-48,-31,-58,-15,-37,-24,-8,-34,-70,-27,-91,-28,-121,1,-70,11,-72,12,-52,2,-65,-70,-44,-34,-17,-19,-28,-20,-45,-48,-3,-8,-35,8,-81,11,-44,-16,-26,-25,-22,-34,-7,-17,-18,-4,-40,-43,-60,-30,1,-22,5,-7,5,-17,-2,8,-44,-8,-9,-7,7,-9,-4,-8,-13,-10,2,-4,-8,-12,-4,-4,10,-6,-3,-5,-16,-20,41,-39,54,-69,77,-32,50,-49,153,-44,89,-126,221,-69,369]]},{"n":"A13C","c":"ypoti","a":38.21,"p":["A13C"],"g":[[-5669211,-2330246,-900,-179,-35,389,873,144,62,-354]]},{"n":"A18","c":"ypoti","a":146.69,"p":["A18","A18A","A18B","A18C"],"g":[[-5671164,-2331389,-60,1037,67,29,51,17,-14,104,78,9,10,-9,12,7,9,-2,21,5,7,4,-1,10,18,6,23,4,29,-2,27,10,56,5,53,12,59,8,237,44,336,55,35,-385,5,-814,-1026,-180,-32,26]]},{"n":"A15","c":"ypoti","a":125.88,"p":["A15","A15A","A15B","A15C"],"g":[[-5672212,-2330548,-48,186,293,28,165,21,416,70,10,-32,26,-55,21,-17,35,-1,35,-5,17,-24,8,-86,15,-321,-5,-10,-41,-6,1,-28,-4,-17,7,-14,4,-45,38,-7,13,-31,25,-448,-32,-7,-22,-41,-135,-26,-700,-119,-5,171,48,62,-46,34,-95,551,-44,217]]},{"n":"A17","c":"ypoti","a":42.98,"p":["A17"],"g":[[-5672943,-2331729,-36,420,402,56,474,112,30,-175,46,-34,-48,-62,5,-171,-735,-127,-138,-19]]},{"n":"A6","c":"ypoti","a":46.28,"p":["A06"],"g":[[-5672577,-2331253,-174,845,255,20,235,26,52,-204,41,-200,65,-375,-474,-112]]},{"n":"A7","c":"ypoti","a":58.93,"p":["A07"],"g":[[-5672577,-2331253,-403,-55,-265,-29,-53,417,-38,247,75,7,38,9,-1,24,68,11,-12,159,15,11,401,44,175,-845]]},{"n":"C1D","c":"ypoti","a":45.39,"p":["C01D"],"g":[[-5673956,-2331317,609,97,-1,-27,18,-37,34,-37,19,3,29,14,3,-33,6,0,9,-47,-14,-10,-1,-33,-29,-17,-38,-12,-24,5,-15,-5,-8,-22,-98,-85,-18,-32,3,-100,24,-12,4,-35,-21,-11,-10,-18,-54,-23,-41,-40,12,-51,15,-29,50,-52,73,-2,108,19,30,-6,27,-37,-649,-70,-55,678,3,67]]},{"n":"C2B","c":"ypoti","a":50.94,"p":["C02B"],"g":[[-5673868,-2332704,-771,-82,-26,18,8,58,15,48,9,47,4,41,28,52,36,18,44,6,28,18,-25,64,-6,43,-14,36,-22,32,-15,50,17,123,654,70,36,-642]]},{"n":"C3A","c":"ypoti","a":64.75,"p":["C03A"],"g":[[-5674539,-2334165,773,43,72,-738,-229,-25,-397,-36,-183,363,-83,213,38,52,-19,38,4,44,23,36,1,10]]},{"n":"C4B","c":"ypoti","a":57.65,"p":["C04B"],"g":[[-5673594,-2335605,-720,-28,-32,111,-24,64,20,148,2,94,12,146,16,102,1,46,386,36,239,26,100,-745]]},{"n":"C5B","c":"ypoti","a":58.03,"p":["C05B"],"g":[[-5673194,-2336890,-4,-1,-14,33,-84,-40,1,-6,-464,-308,-354,543,-51,130,-44,124,364,44,349,33,301,-552]]},{"n":"C6A","c":"ypoti","a":60.83,"p":["C06A"],"g":[[-5672800,-2337621,501,-558,863,-763,-3,-19,10,-38,-16,-2,-11,-13,-9,-3,-1,26,-23,9,-8,-41,10,-14,-3,-9,-13,-10,-121,114,-49,56,-44,16,-94,47,-166,136,-94,73,-82,56,-28,13,-103,60,-98,70,-362,135,-188,179,-63,71,-110,182,-35,36,-46,38,-31,29,-12,24,93,15,336,85]]},{"n":"C13","c":"ypoti","a":38.66,"p":[],"g":[[-5671095,-2339237,165,132,11,-10,32,-15,94,0,17,-18,2,-19,16,-20,14,0,36,29,57,1,41,9,26,-1,3,-19,26,-4,-28,-70,20,-75,80,-215,-141,-203,-11,-161,-14,-74,-18,-56,-28,-14,-26,3,-11,-16,-19,-7,-21,10,-88,188,-31,142,-117,143,-87,340]]},{"n":"C16B","c":"ypoti","a":52.01,"p":["C16B"],"g":[[-5668838,-2334597,612,-133,2,-81,-26,-75,-27,-20,7,-35,-23,-67,-79,1,-13,-29,-21,-14,6,-18,-3,-44,-16,-22,-19,-5,-10,-12,-27,-1,-42,27,-23,-9,-14,-25,-11,-29,-22,-17,-29,-44,-12,20,-15,-5,-22,-67,-10,-11,-17,-7,-7,-16,46,-10,27,-11,4,-20,14,2,3,-20,-103,-73,-32,5,-86,25,-90,19,-10,78,-157,24,-67,6,-24,14,-35,120,116,53,101,169,53,64,69,140,8,77,24,76]]},{"n":"C15","c":"ypoti","a":76.04,"p":[],"g":[[-5668584,-2335564,2,30,132,-11,16,12,20,26,12,26,17,8,20,-22,16,-41,4,-24,-13,-95,-24,-22,-19,-31,-31,-28,33,-83,21,-21,3,-33,-15,-59,-63,-114,-149,-244,-25,-101,-90,-420,-60,-102,-3,-133,20,-102,8,-166,-25,-51,-7,-44,-25,-26,-4,-74,-18,-40,-39,-44,-18,-33,-16,-39,11,-45,4,-32,-8,-26,-45,12,-72,27,-30,-26,-34,-12,-10,-23,-39,-10,-10,57,-3,66,16,4,16,26,17,40,33,30,-10,27,-56,48,-14,38,27,50,63,64,25,61,31,-1,0,35,-14,34,1,36,-15,32,-45,31,-21,2,-12,36,-39,74,-14,11,-34,-15,-4,380,61,43,28,26,56,13,2,18,21,24,35,11,56,31,44,51,19,35,11,10,6,16,23,20,22,-4,1,-37,12,-10,12,5,-1,23,8,13,19,16,17,7,54,10,25,-9,15,18,-6,27,-24,14,-21,-5,-7,48,0,27,43,31,2,32,-26,7,-21,-23,-30,-18,-16,-20,-16,1,-18,-11,-22,-3,-27,7,14,117,20,49,75,14,30,18,11,11,-16,21,8,80,31,127,73,114,8,33,-6,42]]},{"n":"A45","c":"ypoti","a":60.85,"p":["A45"],"g":[[-5671891,-2337358,-14,39,167,35,376,54,160,15,272,35,49,-615,-472,-108,-165,-29,-80,114,-42,73,-176,278,-75,109]]},{"n":"A56-57","c":"ypoti","a":97.0,"p":["A56","A57"],"g":[[-5670762,-2337758,-48,591,599,67,571,84,6,-16,8,-68,81,-750,-268,16,-196,16,-124,5,-390,26,-111,4,-108,11,-20,14]]},{"n":"A43","c":"ypoti","a":50.79,"p":["A43"],"g":[[-5671662,-2336471,246,-657,-299,-46,-168,-32,-76,-18,-21,4,-315,482,-34,173,344,45,323,49]]},{"n":"A54-55","c":"ypoti","a":86.02,"p":["A54","A55"],"g":[[-5669663,-2336840,-1153,-178,-26,326,-20,334,1127,166,43,-333,29,-315]]},{"n":"A41-42","c":"ypoti","a":105.14,"p":["A41","A42"],"g":[[-5670986,-2336230,-1368,-187,-120,638,599,90,206,22,397,71,234,33,32,-461,20,-206]]},{"n":"A52","c":"ypoti","a":46.63,"p":["A52"],"g":[[-5670298,-2335432,-9,-702,-564,-79,-41,597,0,76,207,60,108,1,299,47]]},{"n":"A39-40","c":"ypoti","a":92.79,"p":["A39","A40"],"g":[[-5671801,-2335484,-697,-128,-55,312,-15,98,-17,170,136,16,299,42,235,41,92,10,389,35,352,18,24,-428,-8,-63,-735,-123]]},{"n":"A50","c":"ypoti","a":46.5,"p":["A50"],"g":[[-5670073,-2334691,-65,-515,-784,-135,-19,219,-11,263,174,25,162,38,543,105]]},{"n":"A37-38","c":"ypoti","a":81.24,"p":["A37","A38"],"g":[[-5672278,-2334835,-327,-50,-32,131,-16,97,-27,97,-12,78,6,54,90,20,75,10,70,2,91,12,37,-4,51,12,148,7,149,25,33,-4,167,27,194,24,456,46,21,-274,18,-149,1,-49,-885,-77,-308,-35]]},{"n":"A48","c":"ypoti","a":50.5,"p":["A48"],"g":[[-5669978,-2334113,-86,-459,-337,-49,-561,-90,-15,98,-9,141,-6,239,185,20,142,22,687,78]]},{"n":"A35","c":"ypoti","a":49.82,"p":["A35"],"g":[[-5671923,-2333703,81,-482,-388,-47,-154,-28,-344,-44,-58,255,-43,231,213,19,207,35,371,36,115,25]]},{"n":"A46","c":"ypoti","a":66.51,"p":["A46"],"g":[[-5669879,-2333452,-77,-520,-219,-34,-759,-59,-48,791,202,26,53,-308,287,33,561,71]]},{"n":"A22","c":"ypoti","a":42.73,"p":["A22"],"g":[[-5671972,-2333382,-31,339,-12,64,5,18,320,57,495,96,9,-169,22,-171,71,-1,8,21,4,-70,-74,-77,-176,-31,-505,-62,-136,-14]]},{"n":"A21","c":"ypoti","a":46.52,"p":["A21"],"g":[[-5671213,-2332710,-555,-99,-252,-41,-23,346,-15,148,175,34,211,27,282,52,174,26,-9,-146,17,-124,-4,-109,9,-53,-10,-61]]},{"n":"A20","c":"ypoti","a":43.73,"p":["A20A","A20B","A20C"],"g":[[-5672064,-2332252,-17,477,561,87,239,46,6,-7,27,4,-2,-7,-21,-20,-9,-36,13,-71,19,-160,-8,-50,-3,-128,-679,-117,-126,-18]]},{"n":"A29-30-33","c":"ypoti","a":97.88,"p":["A30","A33"],"g":[[-5671062,-2333193,-23,408,5,6,19,1,27,-8,103,14,89,3,92,20,76,27,81,11,119,30,126,24,188,26,325,64,415,70,25,-574,-326,-34,-305,-38,-327,-36,-428,-54,-137,-9,-66,-9,10,67,-88,-9]]},{"n":"A31","c":"ypoti","a":63.63,"p":["A31"],"g":[[-5670853,-2332043,-272,-48,-29,473,536,91,23,-41,50,9,7,46,33,5,15,-65,129,22,-13,65,439,72,18,-107,-19,-17,-73,-40,68,-269,94,11,3,-26,-77,-6,-30,-10,-34,-30,-24,-8,-441,-67,-123,-28,-280,-32]]},{"n":"A32","c":"ypoti","a":82.32,"p":["A32"],"g":[[-5669436,-2332385,-1652,-298,-29,476,530,84,343,64,437,72,135,17,236,-415]]},{"n":"A25","c":"ypoti","a":44.93,"p":["A25"],"g":[[-5672921,-2332178,-15,211,6,31,848,161,19,-477,-836,-135,-22,209]]},{"n":"A23","c":"ypoti","a":37.81,"p":["A23"],"g":[[-5672836,-2333102,820,131,41,-410,-391,-53,-440,-52,-22,200,-8,184]]},{"n":"A24","c":"ypoti","a":46.77,"p":["A24"],"g":[[-5672889,-2332495,829,134,37,-489,-815,-143,-30,237,-21,261]]},{"n":"A28","c":"ypoti","a":49.22,"p":["A28"],"g":[[-5669395,-2333071,-25,574,290,55,47,1,278,66,245,-589,-835,-107]]},{"n":"A51","c":"ypoti","a":46.23,"p":["A51"],"g":[[-5670138,-2335206,65,515,42,9,206,31,163,33,215,36,183,43,34,-15,-108,-414,-38,-107,-762,-131]]},{"n":"A49","c":"ypoti","a":43.45,"p":["A49"],"g":[[-5670064,-2334572,86,459,524,56,399,50,-77,-199,-74,-242,-403,-61,-455,-63]]},{"n":"A44","c":"ypoti","a":46.43,"p":["A44"],"g":[[-5671416,-2337128,-246,657,292,45,363,45,13,-115,17,-50,23,-87,97,2,12,-117,-54,-16,-47,-36,9,-241,-479,-87]]},{"n":"A53","c":"ypoti","a":40.97,"p":["A53"],"g":[[-5670307,-2336134,9,702,466,75,74,-620,6,-79,-555,-78]]},{"n":"A47","c":"ypoti","a":57.34,"p":["A47"],"g":[[-5669956,-2333972,77,520,269,32,688,94,119,20,14,-3,-97,-263,-96,-231,-233,-44,-240,-40,-191,-39,-310,-46]]},{"n":"A36","c":"ypoti","a":43.47,"p":["A36"],"g":[[-5671842,-2334185,-81,482,157,15,393,56,152,16,165,23,1,-54,-24,34,-53,-19,26,-180,64,0,5,-72,-61,6,0,-31,7,-23,-13,-19,-14,-59,6,-14,-1,-40,-15,-23,-131,-25,-583,-73]]},{"n":"A13A","c":"ypoti","a":35.98,"p":["A13","A13A"],"g":[[-5670110,-2330519,622,-261,134,-318,-212,-45,-240,-41,-7,106,22,12,47,-7,30,14,2,62,-20,15,-59,-10,-32,-82,-39,-10,-199,-28,20,-115,-65,-8,-4,716]]},{"n":"A13B","c":"ypoti","a":37.75,"p":["A13B"],"g":[[-5670111,-2330425,900,179,40,-199,42,-276,-359,-59,-622,261,-1,94]]},{"n":"C19A","c":"ypoti","a":60.37,"p":["C19A"],"g":[[-5668519,-2329706,40,-899,-239,-53,-169,-29,-12,24,-55,242,-34,206,-218,-52,-68,375,61,17,-6,45,700,124]]},{"n":"C1A","c":"ypoti","a":54.49,"p":["C01A"],"g":[[-5674583,-2331416,627,99,-3,-67,55,-678,-654,-70,-11,80,20,7,17,14,-11,38,-33,37,-16,180,-10,174,-8,23,-28,42,6,35,49,86]]},{"n":"C2C","c":"ypoti","a":47.15,"p":["C02C"],"g":[[-5673143,-2332756,-725,52,-36,642,646,68,17,-10,12,-40,5,-37,15,-35,50,-180,-7,-11,-85,-9,-11,-16,-18,-10,1,-12,-6,-13,-8,-9,-19,-41,-18,-21,-13,-8,-25,-2,-6,9,-9,0,-7,-4,-3,-9,-39,-11,-21,-11,-5,-27,-18,-38,31,-37,5,-14,12,-4,13,6,10,-2,19,-22,8,-25,15,-29,46,-47,0,-17,37,-1,41,13,10,20,29,12,35,-2,29,19,-7,-87]]},{"n":"C3D","c":"ypoti","a":55.88,"p":["C03D"],"g":[[-5673766,-2334122,594,30,1,-6,142,30,16,-118,-83,-172,33,-128,9,-84,7,-29,-35,-2,-6,-32,6,-18,30,-12,13,2,11,-70,-36,-73,-630,-56,-72,738]]},{"n":"C4C","c":"ypoti","a":52.63,"p":["C04C"],"g":[[-5672982,-2335549,-341,-29,-271,-27,-100,745,629,56,-9,-16,8,-289,98,-212,-14,-228]]},{"n":"C5C","c":"ypoti","a":41.67,"p":["C05C"],"g":[[-5672660,-2336822,-534,-68,-301,552,681,78,116,-261,38,-301]]},{"n":"C1B","c":"ypoti","a":56.71,"p":["C01B"],"g":[[-5673956,-2331317,-627,-99,16,33,35,166,-44,375,25,32,43,27,7,56,27,69,-13,79,20,34,545,55,-34,-827]]},{"n":"C1C","c":"ypoti","a":47.85,"p":["C01C"],"g":[[-5673347,-2331220,-609,-97,34,827,549,56,1,-35,-14,-10,-26,-4,0,-78,14,-160,-5,-63,3,-60,-42,-44,-66,-26,-24,-29,-11,-49,-2,-43,13,-24,15,-18,28,-2,17,-7,40,14,35,26,28,10,42,-21,33,-36,-48,-55,-3,-22,8,-19,9,-11,-19,-20]]},{"n":"C2D","c":"ypoti","a":49.78,"p":["C02D"],"g":[[-5673868,-2332704,725,-52,-16,-135,-2,-99,15,-84,25,-197,1,-47,-461,-43,-247,-33,-40,690]]},{"n":"C2A","c":"ypoti","a":58.1,"p":["C02A"],"g":[[-5674639,-2332786,771,82,40,-690,-367,-34,-359,-40,0,40,16,22,4,18,-20,31,0,53,-25,67,-10,50,-15,34,8,36,-6,31,-22,36,3,15,14,10,12,38,-25,53,-21,34,2,28,14,27,11,39,-25,20]]},{"n":"C4D","c":"ypoti","a":54.03,"p":["C04D"],"g":[[-5673594,-2335605,271,27,341,29,133,-493,-11,-89,45,-125,-681,-78,-98,729]]},{"n":"C4A","c":"ypoti","a":59.22,"p":["C04A"],"g":[[-5674314,-2335633,720,28,98,-729,-328,-30,-387,-47,-30,74,27,235,10,40,3,51,-3,52,-110,326]]},{"n":"C5D","c":"ypoti","a":39.17,"p":["C05D"],"g":[[-5673194,-2336890,534,68,6,-51,29,-58,17,-121,29,-126,63,-110,73,-110,65,-113,-423,-108,-23,37,-36,78,-334,614]]},{"n":"C5A","c":"ypoti","a":48.71,"p":["C05A"],"g":[[-5673759,-2337212,464,308,-1,6,84,40,14,-33,4,1,334,-614,36,-78,23,-37,-328,-83,-103,-17,-200,168,-109,112,-145,129,-47,58,-26,40]]},{"n":"C6B","c":"ypoti","a":59.49,"p":["C06B"],"g":[[-5671436,-2338942,-863,763,-501,558,422,109,44,-71,1,-17,13,-22,0,-14,-11,-27,-15,-9,13,-42,-11,-26,15,-41,18,-17,37,2,-2,26,-16,40,24,16,13,18,22,-32,167,-116,50,-134,41,-133,11,-12,2,-13,24,-21,20,-17,20,-2,175,112,81,-85,-108,-68,-1,6,-21,-1,-9,-10,13,-31,24,-9,26,10,21,-50,5,-27,-20,-12,10,-17,59,-61,25,-16,160,-231,-43,-4,-25,7,-9,13,-17,-2,-12,14,3,17,-8,10,-15,-2,-6,-12,-3,-28,3,-27,-9,-2,-4,-9,12,-15,20,-4,28,3,15,10,9,1,-4,-20,2,-30,18,-6,15,5,10,-13,45,22,10,0,53,-98,36,-74,-15,-5,-32,28,-13,4,-16,-3,8,-11,-6,-8,-20,-12,-8,-25]]},{"n":"C3C","c":"ypoti","a":48.8,"p":["C03C"],"g":[[-5673172,-2334092,-594,-30,-62,727,251,32,457,45,21,-209,-33,-2,-18,-5,-22,-14,-40,-37,-20,3,-36,-21,-41,-15,-10,-37,-5,-9,-16,2,-28,-22,7,-19,16,-14,-1,-53,18,-16,39,-52,46,-13,12,-23,10,-30,1,-27,7,-20,-21,-29,-9,-26,1,-29,17,-18,25,1,11,14,18,-10,-4,-34,3,-10]]},{"n":"C3B","c":"ypoti","a":62.29,"p":["C03B"],"g":[[-5673766,-2334122,-773,-43,1,24,-24,39,-44,32,39,222,17,150,-4,230,509,54,217,19,62,-727]]},{"n":"C16A","c":"ypoti","a":46.08,"p":["C16A"],"g":[[-5668226,-2334730,-612,133,56,68,19,7,24,60,85,112,48,36,8,-3,40,20,20,27,27,56,16,41,22,1,15,-9,18,8,-11,35,2,19,-9,39,5,4,20,-1,57,71,27,28,20,1,19,63,0,33,16,21,26,-8,-11,45,-8,70,-18,11,65,14,47,18,68,-12,43,-33,-2,-49,-42,-34,-38,-6,-19,-25,31,-19,83,5,7,-35,28,-74,0,-50,8,-38,23,-15,-7,-31,-28,-40,-34,-40,10,-42,5,-39,-21,-16,-35,-38,5,-32,28,-35,-64,-90,-49,-36,20,-67,-30,-55,-23,-74]]},{"n":"C16C","c":"ypoti","a":11.49,"p":[],"g":[[-5668285,-2333510,-28,-6,-37,13,-63,0,5,65,-8,11,20,18,31,-5,42,9,12,17,5,24,-15,10,16,17,5,20,-6,22,-24,12,-1,17,12,20,37,16,13,9,27,-13,12,28,2,21,16,19,27,9,17,19,10,22,15,19,18,-7,54,42,-14,11,-26,-8,-11,-29,-6,15,-12,11,5,21,75,44,0,69,52,7,26,-209,-6,-10,-24,-16,-8,-64,-20,-20,4,-18,-66,-55,-20,-31,8,-27,16,-23,7,-19,-32,-27,-67,14,-20,-9,-20,-25,-39,-40,-16,-10]]}];
+
+
+  // El cercado eléctrico de verdad, sacado del plano de la estancia (capa
+  // "Cercado de Pastura - Eléctrico" del QGIS). Son 89 km de alambrado.
+  // p = los potreros que toca cada tramo, para saber de qué color pintarlo.
+  // El cercado eléctrico de Ypoti, sacado del mapeado de la estancia: 134 km de
+  // alambrado repartidos en ocho circuitos, uno por aparato. c = el color del
+  // circuito en el mapeado; p = los potreros que toca cada tramo.
+  var CERCO_ELECTRICO = [{"c":"rojo","p":["C03B","C02A"],"g":[-5674500,-2333464,598,-231,42,-75,-30,-19]},{"c":"rojo","p":["C03A","C03B"],"g":[-5673900,-2333799,-39,-57,-544,-266,-59,-58]},{"c":"rojo","p":["C02A","C03B"],"g":[-5674551,-2333455,-19,338]},{"c":"rojo","p":["C02A","C03B"],"g":[-5674551,-2333455,-30,-29,-2,-320]},{"c":"rojo","p":["C05A","C06A"],"g":[-5673468,-2337462,43,-75,208,-164]},{"c":"rojo","p":["C05B"],"g":[-5673468,-2336680,-505,-181]},{"c":"rojo","p":["C04A","C05B"],"g":[-5674189,-2336404,-42,27,32,377]},{"c":"rojo","p":["C02B","C02A"],"g":[-5673965,-2332472,-81,-21,-431,-273]},{"c":"rojo","p":["C03A"],"g":[-5674342,-2334826,-96,168,-24,112]},{"c":"rojo","p":["C03A"],"g":[-5674342,-2334826,371,225,59,86]},{"c":"rojo","p":["C03A","C04B"],"g":[-5674342,-2334826,34,-131]},{"c":"rojo","p":["C03A"],"g":[-5673912,-2334515,-133,16,-407,-37]},{"c":"rojo","p":[],"g":[-5673912,-2334515,60,49]},{"c":"rojo","p":["C02B"],"g":[-5674069,-2332390,-50,-39,-466,-95]},{"c":"rojo","p":["C04A","C05B"],"g":[-5674169,-2336404,491,350,49,86]},{"c":"rojo","p":["C02A","C02B"],"g":[-5674619,-2332816,-12,103,36,180]},{"c":"rojo","p":["C04B","C04A"],"g":[-5673640,-2335950,-42,65,-588,251]},{"c":"rojo","p":["C05B","C04A"],"g":[-5673983,-2336861,-182,335,-13,103]},{"c":"rojo","p":["C04B","C03A"],"g":[-5674308,-2334957,82,-7,371,-152,93,-74]},{"c":"rojo","p":["C04B","C03A"],"g":[-5674308,-2334957,-33,-302]},{"c":"rojo","p":["C03A","C03B"],"g":[-5673852,-2334466,-63,64,-627,203]},{"c":"rojo","p":["C03A","C03D"],"g":[-5673852,-2334466,61,1]},{"c":"rojo","p":["C02A"],"g":[-5674560,-2333107,550,31,30,29]},{"c":"rojo","p":["C02A","C03B"],"g":[-5674500,-2333445,533,295,38,85,-51,18]},{"c":"rojo","p":["C03A","C03B"],"g":[-5674583,-2333814,-11,-330,41,-37]},{"c":"rojo","p":["C05A","C05B"],"g":[-5673105,-2337294,-31,28,-552,34]},{"c":"rojo","p":["C05A","C06A","C05D"],"g":[-5673105,-2337294,93,-36,-9,-47,-186,-324]},{"c":"rojo","p":["C05A"],"g":[-5673105,-2337294,-80,-68,-283,-91]},{"c":"rojo","p":["C05B","C05A"],"g":[-5673740,-2337186,-115,101,-106,149,-12,65]},{"c":"rojo","p":["C03A","C03B"],"g":[-5674562,-2334200,-7,-150,97,-187]},{"c":"rojo","p":["C05A"],"g":[-5673698,-2337241,106,-139,114,-73]},{"c":"rojo","p":["C05B","C05A"],"g":[-5673730,-2337176,235,373,38,113]},{"c":"rojo","p":["C02A","C02B"],"g":[-5673980,-2333047,-53,55,-575,176]},{"c":"rojo","p":["C04B","C04A"],"g":[-5673751,-2335199,31,-37,-39,-67,-511,-322]},{"c":"rojo","p":["C02B"],"g":[-5674553,-2332212,-43,-303]},{"c":"rojo","p":["C04A","C04B"],"g":[-5674341,-2335268,-25,-199,33,-121,42,-37]},{"c":"rojo","p":["C02A","C02B"],"g":[-5674618,-2332826,48,-272]},{"c":"rojo","p":["C03B"],"g":[-5673900,-2333789,-153,15,-519,-40]},{"c":"rojo","p":["C04B","C04A"],"g":[-5674290,-2335644,-9,-47,100,-309]},{"c":"rojo","p":["C05B","C04A"],"g":[-5673418,-2336613,-52,36,-698,164]},{"c":"rojo","p":[],"g":[-5673418,-2336613,-40,-67]},{"c":"rojo","p":["C04B"],"g":[-5673761,-2335199,-142,-41,-428,-28]},{"c":"rojo","p":["C05A","C06A","C06B"],"g":[-5672336,-2338209,-713,332,-115,92,-42,74]},{"c":"rojo","p":["C04A"],"g":[-5673650,-2335959,-549,-41]},{"c":"rojo","p":["C06A","C06B"],"g":[-5672326,-2338218,7,-264]},{"c":"rojo","p":["C02B"],"g":[-5674081,-2332315,-452,113]},{"c":"naranja","p":["A50","A51"],"g":[-5670120,-2335184,-51,-20,-521,45]},{"c":"naranja","p":[],"g":[-5670226,-2336608,244,33]},{"c":"naranja","p":["A41","A42"],"g":[-5671711,-2336001,-680,-100]},{"c":"naranja","p":[],"g":[-5670701,-2335969,-62,8]},{"c":"naranja","p":["A46","A47"],"g":[-5669914,-2333729,34,265]},{"c":"naranja","p":["A54","A55"],"g":[-5670285,-2336289,49,-310]},{"c":"naranja","p":["A52","A53"],"g":[-5670306,-2335480,92,-7,269,-145,42,-74]},{"c":"naranja","p":["A52","A53"],"g":[-5670694,-2335856,375,65]},{"c":"naranja","p":["A43","A44"],"g":[-5671821,-2336832,264,43]},{"c":"naranja","p":["A43"],"g":[-5671831,-2336842,131,-336]},{"c":"naranja","p":["A48","A50"],"g":[-5670962,-2334986,10,396]},{"c":"naranja","p":["A45"],"g":[-5671324,-2337518,-417,-56]},{"c":"naranja","p":["A54","A55"],"g":[-5670235,-2336627,38,-310]},{"c":"naranja","p":["A43","A44","A41"],"g":[-5671700,-2336010,33,-470,42,-75]},{"c":"naranja","p":["A52","A53"],"g":[-5670681,-2335969,289,-134,102,11]},{"c":"naranja","p":[],"g":[-5669556,-2334926,81,11]},{"c":"naranja","p":["A50","A52"],"g":[-5670935,-2335221,14,-536]},{"c":"naranja","p":["A43","A44"],"g":[-5671517,-2336788,448,67,28,66,-563,101]},{"c":"naranja","p":["A46","A30","A33"],"g":[-5670280,-2333765,-37,253,-397,-37,-262,258]},{"c":"naranja","p":["A46","A47"],"g":[-5669903,-2333738,539,40]},{"c":"naranja","p":["A46"],"g":[-5670290,-2333775,-641,-52]},{"c":"naranja","p":["A56","A57"],"g":[-5670761,-2337185,1,-57,73,-73,471,-442,62,-17]},{"c":"naranja","p":["A47"],"g":[-5669329,-2333857,-35,159]},{"c":"naranja","p":["A49","A48"],"g":[-5669474,-2334152,-470,36]},{"c":"naranja","p":["A41","A42"],"g":[-5671680,-2335991,671,90]},{"c":"naranja","p":[],"g":[-5669877,-2337448,-255,-15]},{"c":"naranja","p":["A51"],"g":[-5669348,-2335054,16,133,41,19]},{"c":"naranja","p":["A46"],"g":[-5670279,-2333784,25,-207]},{"c":"naranja","p":["A43"],"g":[-5672198,-2336878,336,45]},{"c":"naranja","p":["A45"],"g":[-5671304,-2337518,377,46]},{"c":"naranja","p":["A52","A53"],"g":[-5670306,-2335489,7,-283]},{"c":"naranja","p":["C16B","A51"],"g":[-5669338,-2335063,254,25,30,29]},{"c":"naranja","p":["A50","A51"],"g":[-5669581,-2334748,-409,47,-102,-21]},{"c":"naranja","p":["A45"],"g":[-5671341,-2337245,17,-264]},{"c":"naranja","p":["A52","A53"],"g":[-5669912,-2335716,-387,-56]},{"c":"naranja","p":[],"g":[-5668302,-2334503,33,293]},{"c":"naranja","p":["A46","A47"],"g":[-5670269,-2333775,335,27]},{"c":"naranja","p":["A48","A49"],"g":[-5670056,-2334533,26,180]},{"c":"naranja","p":["A47"],"g":[-5669354,-2333679,476,133]},{"c":"naranja","p":["A50","A51"],"g":[-5670121,-2335165,5,198]},{"c":"naranja","p":["A54","A55"],"g":[-5669912,-2336893,-49,309]},{"c":"naranja","p":["A45"],"g":[-5671331,-2337236,397,28]},{"c":"naranja","p":["A54","A55","A56"],"g":[-5670842,-2336829,29,-320,41,-27]},{"c":"naranja","p":["C16A"],"g":[-5668201,-2333709,-58,-482]},{"c":"naranja","p":[],"g":[-5669367,-2334338,-92,-12]},{"c":"naranja","p":["A43"],"g":[-5671862,-2336824,-100,281]},{"c":"naranja","p":["A52","A54","A55"],"g":[-5670859,-2336585,-26,602]},{"c":"naranja","p":["C16B","C16A"],"g":[-5668219,-2334567,-583,-333]},{"c":"naranja","p":["A48","A49"],"g":[-5670056,-2334542,-19,-19,-603,33]},{"c":"naranja","p":["A52","A53"],"g":[-5670308,-2335800,18,-282]},{"c":"naranja","p":[],"g":[-5670671,-2334424,-2,85]},{"c":"naranja","p":["A48","A49"],"g":[-5670671,-2334424,631,80]},{"c":"naranja","p":["A41","A42"],"g":[-5671691,-2335982,-28,310]},{"c":"naranja","p":["A50","A51"],"g":[-5669566,-2334917,-23,75,-497,-87]},{"c":"naranja","p":["A45"],"g":[-5671295,-2337856,-19,329]},{"c":"naranja","p":["A56","A57"],"g":[-5670144,-2337765,2,292]},{"c":"naranja","p":["A50","A51"],"g":[-5670687,-2334980,585,258]},{"c":"naranja","p":["C16B"],"g":[-5668950,-2335092,41,-8,304,-285]},{"c":"naranja","p":["A52","A53"],"g":[-5670316,-2335480,-71,-21,-401,-272]},{"c":"naranja","p":["A54","A55"],"g":[-5669697,-2336540,-254,-24]},{"c":"naranja","p":["A56","A57"],"g":[-5669806,-2337842,-51,385]},{"c":"naranja","p":["A13","A13A"],"g":[-5669850,-2331100,-30,-38,-111,-22]},{"c":"naranja","p":["A52","A53"],"g":[-5670280,-2336082,60,20,270,232,39,39,9,75]},{"c":"naranja","p":["A50","A51"],"g":[-5669566,-2334927,-473,-236,-71,-11]},{"c":"naranja","p":["A56","A57"],"g":[-5669602,-2337442,-245,-5]},{"c":"naranja","p":["A54","A55"],"g":[-5670021,-2336255,49,-301]},{"c":"naranja","p":["A48","A49"],"g":[-5670004,-2334155,-669,-184]},{"c":"naranja","p":["A56","A57"],"g":[-5670762,-2337176,580,60,40,-338]},{"c":"naranja","p":["A50","A51"],"g":[-5670686,-2334989,11,-57,82,2,467,86]},{"c":"naranja","p":["A48","A49"],"g":[-5670000,-2334315,6,151]},{"c":"naranja","p":["A47"],"g":[-5669364,-2333679,-39,310]},{"c":"naranja","p":[],"g":[-5670246,-2336618,-488,-58,-40,-29]},{"c":"naranja","p":["A48","A49"],"g":[-5669469,-2334341,-13,85,-508,-68]},{"c":"naranja","p":["C16A"],"g":[-5668085,-2334215,-164,15]},{"c":"naranja","p":["A50","A51"],"g":[-5670091,-2334731,-6,-189]},{"c":"naranja","p":["A44","A43"],"g":[-5671015,-2336833,-361,-262]},{"c":"naranja","p":["A56","A57"],"g":[-5669897,-2337081,30,-357]},{"c":"naranja","p":["A43","A44"],"g":[-5671396,-2337096,-120,299]},{"c":"naranja","p":[],"g":[-5670697,-2334980,-71,-11]},{"c":"naranja","p":["C16A","C16B"],"g":[-5668996,-2334886,40,20,106,266,346,404,224,-5]},{"c":"naranja","p":["A45","A44","A43"],"g":[-5671386,-2337105,44,-131]},{"c":"naranja","p":["C16B"],"g":[-5668809,-2335023,418,10]},{"c":"naranja","p":["A46","A47","A49"],"g":[-5669923,-2333757,-32,-350]},{"c":"naranja","p":["A43","A44"],"g":[-5671614,-2336564,67,-215]},{"c":"naranja","p":["A48","A49"],"g":[-5669479,-2334350,-566,-192]},{"c":"naranja","p":[],"g":[-5670673,-2334339,-61,8]},{"c":"marron","p":["A28"],"g":[-5668708,-2332666,-325,-45]},{"c":"marron","p":["A30","A33","A28"],"g":[-5669388,-2332785,325,55]},{"c":"marron","p":[],"g":[-5669491,-2331968,-61,-11]},{"c":"marron","p":[],"g":[-5669728,-2331493,22,-65]},{"c":"marron","p":[],"g":[-5669328,-2332350,102,21]},{"c":"marron","p":[],"g":[-5669420,-2331947,72,-18,160,-260,33,-93,-61,-11]},{"c":"marron","p":[],"g":[-5669611,-2331650,-12,56]},{"c":"marron","p":["A32"],"g":[-5669409,-2332371,71,21]},{"c":"marron","p":[],"g":[-5669706,-2331558,-8,-57]},{"c":"marron","p":["A28","A32","A30"],"g":[-5669043,-2332711,-27,254,-31,18,-274,-44,-44,102]},{"c":"marron","p":["A28"],"g":[-5669026,-2332974,-26,234]},{"c":"marron","p":[],"g":[-5669561,-2331640,-21,56]},{"c":"amarillo","p":["A17","A06"],"g":[-5672397,-2330789,71,-376]},{"c":"amarillo","p":["A07","A06"],"g":[-5672418,-2330781,-305,-44]},{"c":"amarillo","p":["A07"],"g":[-5673302,-2330913,528,96]},{"c":"amarillo","p":["A07","C01D"],"g":[-5672733,-2330835,-18,-66,-390,-319,-48,-86]},{"c":"amarillo","p":["A06","A07","A17"],"g":[-5673179,-2331315,853,150]},{"c":"amarillo","p":["A17","A06","A15"],"g":[-5672072,-2331150,-254,-15]},{"c":"amarillo","p":["A18","A18A","A18B"],"g":[-5672072,-2331150,884,143]},{"c":"amarillo","p":["A15","A15A","A15B"],"g":[-5672072,-2331150,46,-177,-26,-189,22,-47,781,149]},{"c":"amarillo","p":["C01D","C02C"],"g":[-5673810,-2331734,42,-56,433,-188]},{"c":"amarillo","p":["C01A"],"g":[-5674035,-2331720,-530,-12]},{"c":"amarillo","p":["C01A","C02B"],"g":[-5674545,-2332099,462,274,58,95]},{"c":"amarillo","p":["A15","A15A","A15B"],"g":[-5671219,-2330613,-1169,-157]},{"c":"amarillo","p":["A06"],"g":[-5672408,-2330771,-82,394]},{"c":"amarillo","p":["A07"],"g":[-5672764,-2330807,-53,65,-309,125]},{"c":"amarillo","p":["C01B"],"g":[-5674555,-2330941,529,59]},{"c":"amarillo","p":["C01C"],"g":[-5673833,-2330859,19,57,388,366]},{"c":"amarillo","p":["C01D","C01C"],"g":[-5673833,-2330859,-19,-48,42,-55,403,-217,22,-66,-438,-405,2,-75]},{"c":"amarillo","p":["A07","C01C"],"g":[-5673833,-2330859,92,-7,415,94]},{"c":"amarillo","p":["C01B"],"g":[-5674453,-2330553,394,-245,43,-74]},{"c":"amarillo","p":["C01A","C01B"],"g":[-5674025,-2331711,-53,74,-444,198,-31,37,59,76,410,320,68,115]},{"c":"amarillo","p":["C01D","A07"],"g":[-5673811,-2331725,346,55,266,354]},{"c":"verde","p":["A32"],"g":[-5671081,-2332389,1078,137]},{"c":"verde","p":["A31"],"g":[-5670500,-2331990,-61,403]},{"c":"verde","p":["A31"],"g":[-5670551,-2331577,71,-17,457,-310]},{"c":"verde","p":["A32","A31"],"g":[-5671091,-2332380,-19,320,478,462,60,20]},{"c":"verde","p":["A32","A30","A33"],"g":[-5669486,-2332533,-82,8,-426,-85,-15,-189,-41,-29,-1006,-126,-35,555]},{"c":"verde","p":["A30","A33"],"g":[-5669486,-2332533,-38,-95,-365,-479,-112,-31]},{"c":"celeste","p":["C05C","C05D"],"g":[-5673143,-2336607,32,-47,330,-143]},{"c":"celeste","p":["C05D","C06B"],"g":[-5672396,-2337476,-34,103,-147,185]},{"c":"celeste","p":[],"g":[-5672766,-2336976,-139,-172,-28,-76,21,-37]},{"c":"celeste","p":["C02C","C01D"],"g":[-5673195,-2332276,-36,234,-41,9,-403,-216,-39,-67]},{"c":"celeste","p":["C04C","C04D"],"g":[-5673008,-2335540,-394,236,-73,93]},{"c":"celeste","p":["C04C","C04D"],"g":[-5673008,-2335540,30,29,16,179,-86,177]},{"c":"celeste","p":["C02C","C02D"],"g":[-5673131,-2332755,-112,-3]},{"c":"celeste","p":["C05C"],"g":[-5672717,-2336532,-397,-37,-29,-29]},{"c":"celeste","p":["C04C","C03D"],"g":[-5673066,-2334854,-402,-244,-49,-77]},{"c":"celeste","p":["C02D"],"g":[-5673154,-2333038,4,-170]},{"c":"celeste","p":["C05C","C04D"],"g":[-5673236,-2336553,39,67,301,167,40,48]},{"c":"celeste","p":["C03D","C03C"],"g":[-5673118,-2334045,-431,-311,-49,-48,-9,-66]},{"c":"celeste","p":["C04D"],"g":[-5673375,-2335934,30,29,417,56]},{"c":"celeste","p":["C03C"],"g":[-5673656,-2333765,30,29,499,30]},{"c":"celeste","p":["C04D","C04C"],"g":[-5672928,-2335849,-68,262]},{"c":"celeste","p":["C04D","C05C"],"g":[-5672928,-2335849,70,-366]},{"c":"celeste","p":[],"g":[-5673236,-2336572,82,-26]},{"c":"celeste","p":["C02C"],"g":[-5673713,-2332326,112,-16,396,56]},{"c":"celeste","p":[],"g":[-5673297,-2333428,-351,-224,-49,-95,31,-18]},{"c":"celeste","p":["C03D"],"g":[-5673098,-2334045,42,-18,44,-140,-14,-226]},{"c":"celeste","p":["C02D"],"g":[-5673165,-2333029,-438,-29]},{"c":"celeste","p":["C05D","C06B","C06A"],"g":[-5671626,-2338448,-662,334,124,323,-149,242,-83,64]},{"c":"celeste","p":["C04C","C04D"],"g":[-5673406,-2335916,89,124,300,205]},{"c":"celeste","p":["C04D","C04A"],"g":[-5673406,-2335916,-91,-21]},{"c":"celeste","p":["C03C"],"g":[-5673109,-2333998,-463,150,-83,73]},{"c":"celeste","p":[],"g":[-5673109,-2333998,-8,292]},{"c":"celeste","p":["C05B","C05C"],"g":[-5673307,-2336583,61,20]},{"c":"celeste","p":["C02C","C02D"],"g":[-5673253,-2332767,-342,-177]},{"c":"celeste","p":[],"g":[-5673600,-2333171,-82,8]},{"c":"celeste","p":["C03C"],"g":[-5673117,-2333697,4,255]},{"c":"celeste","p":["C05C"],"g":[-5672630,-2336728,-31,18,-46,178]},{"c":"celeste","p":["C02D","C03C"],"g":[-5673579,-2333170,298,-116]},{"c":"celeste","p":["C03D","C04C"],"g":[-5673026,-2334448,-3,-283,-29,-57]},{"c":"celeste","p":["C03D"],"g":[-5673597,-2334470,561,31]},{"c":"celeste","p":["C02D","C02C"],"g":[-5673121,-2332764,-34,-265]},{"c":"celeste","p":["C04C"],"g":[-5673465,-2335202,406,56]},{"c":"celeste","p":["C05D","C06B"],"g":[-5672902,-2337271,33,-55,371,-152,92,-8]},{"c":"celeste","p":["C02C","C02D"],"g":[-5673194,-2332286,73,-460]},{"c":"celeste","p":["C02C","C02D"],"g":[-5673254,-2332749,-32,47,-486,281,-22,56,70,39]},{"c":"celeste","p":["C04D","C05C"],"g":[-5672717,-2336523,-67,216,-52,36]},{"c":"celeste","p":["C04D","C05C"],"g":[-5672858,-2336215,-92,17,-341,171,-84,83]},{"c":"celeste","p":["C04C","C03D"],"g":[-5673056,-2334854,7,-282]},{"c":"celeste","p":["C03D","C04C"],"g":[-5673607,-2334480,33,-65,506,-243]},{"c":"celeste","p":[],"g":[-5673616,-2332945,-101,-21]},{"c":"celeste","p":["C05D"],"g":[-5672614,-2336963,37,-225]},{"c":"celeste","p":["C05D"],"g":[-5672892,-2337261,315,73]},{"c":"azul","p":["A39","A40"],"g":[-5671724,-2335483,-27,244]},{"c":"azul","p":["A36"],"g":[-5671186,-2333842,82,-17,-19,-48]},{"c":"azul","p":["A36"],"g":[-5671186,-2333842,-48,-95,-283,-120,-39,-48]},{"c":"azul","p":["A21","A24"],"g":[-5672034,-2332599,-416,-66]},{"c":"azul","p":["A25"],"g":[-5672522,-2331866,26,-207]},{"c":"azul","p":["A22","A23","A30"],"g":[-5671969,-2333144,802,150,40,29]},{"c":"azul","p":["A25"],"g":[-5672460,-2332307,-25,206]},{"c":"azul","p":["A21","A24"],"g":[-5672014,-2332580,842,170]},{"c":"azul","p":["A25"],"g":[-5672506,-2332082,-406,-66]},{"c":"azul","p":["A24"],"g":[-5672460,-2332684,26,-225]},{"c":"azul","p":["A39","A40","A37"],"g":[-5671752,-2335201,-37,630]},{"c":"azul","p":["A36"],"g":[-5671556,-2334114,113,-16,70,29]},{"c":"azul","p":["A21","A22","A24"],"g":[-5672023,-2332608,44,-527]},{"c":"azul","p":["A23"],"g":[-5672420,-2333050,14,-160]},{"c":"azul","p":["A35","A36"],"g":[-5671856,-2333942,406,56]},{"c":"azul","p":["A37","A38","A35"],"g":[-5671829,-2334186,30,-367]},{"c":"azul","p":["A35","A36"],"g":[-5671462,-2333801,-419,28]},{"c":"azul","p":["A35"],"g":[-5672344,-2334019,-396,-65]},{"c":"azul","p":["A36","A22","A35"],"g":[-5671891,-2333764,-61,366]},{"c":"azul","p":["A25","A20A","A20B"],"g":[-5672024,-2332571,-46,564,-71,8,-334,-92]},{"c":"azul","p":["A35","A36"],"g":[-5672324,-2333999,437,57]},{"c":"azul","p":["A37","A38"],"g":[-5671799,-2334562,-834,-94]},{"c":"azul","p":["A35","A36"],"g":[-5671891,-2333782,14,-151]},{"c":"azul","p":["A22","A23"],"g":[-5671988,-2333172,-407,-47]},{"c":"azul","p":["A23"],"g":[-5672415,-2333238,-376,-47]},{"c":"azul","p":["A22","A23"],"g":[-5671978,-2333182,26,-206]},{"c":"azul","p":["A24"],"g":[-5672470,-2332684,-386,-56]},{"c":"azul","p":["A37","A38"],"g":[-5671779,-2334562,662,62]},{"c":"azul","p":["A22","A23"],"g":[-5671942,-2333388,781,149]},{"c":"azul","p":["A39","A40"],"g":[-5672554,-2335332,793,102]},{"c":"azul","p":["A35","A36"],"g":[-5671830,-2334167,-36,216]},{"c":"azul","p":["A35"],"g":[-5672333,-2334028,26,-206]},{"c":"azul","p":["A35","A36"],"g":[-5671840,-2334186,-457,-58]},{"c":"azul","p":["A35"],"g":[-5672317,-2334244,-366,-55]},{"c":"azul","p":["A39","A40"],"g":[-5671019,-2335129,-722,-82]},{"c":"azul","p":["A23"],"g":[-5672405,-2333248,15,-178]},{"c":"azul","p":["A36","A35"],"g":[-5671566,-2334114,-254,-53]},{"c":"azul","p":["A35"],"g":[-5672334,-2333990,-26,207]},{"c":"azul","p":["A24"],"g":[-5672461,-2332656,-26,235]},{"c":"violeta","p":["C19B"],"g":[-5668154,-2330073,-22,442]},{"c":"violeta","p":["C19B","C19A"],"g":[-5668184,-2330093,-650,-99]},{"c":"violeta","p":["A13","A13A","A13B"],"g":[-5670089,-2330540,185,-53,423,-188,196,-485]},{"c":"violeta","p":["C19B"],"g":[-5668143,-2330082,314,54]},{"c":"violeta","p":["C19B","C18"],"g":[-5668174,-2330102,12,-433]},{"c":"violeta","p":["C18"],"g":[-5668821,-2331086,376,46]},{"c":"violeta","p":["C18"],"g":[-5668405,-2331783,-29,734]},{"c":"violeta","p":["C19A"],"g":[-5668844,-2330192,-41,404]},{"c":"violeta","p":["A18","A18A","A18B"],"g":[-5671187,-2331073,1047,136,18,76]},{"c":"violeta","p":["C18"],"g":[-5668038,-2330993,-386,-37]},{"c":"violeta","p":["A18","A18A","A18B"],"g":[-5670122,-2330852,23,312]},{"c":"violeta","p":[],"g":[-5669751,-2331371,456,95]},{"c":"violeta","p":["A13","A13A","A13B"],"g":[-5668854,-2330211,-1228,-197,-30,-29,12,-94]},{"c":"violeta","p":["C18","C19B","C19A"],"g":[-5668424,-2331030,-62,413,-234,-34,-71,-1,-21,27,-31,405]},{"c":"violeta","p":["A18","A18A","A18B"],"g":[-5670132,-2330852,-538,299,-458,357]}];
+
+  // Cada aparato tiene su color. Están elegidos para que se distingan bien entre
+  // ellos —también para el que no ve bien los colores— y para que ninguno sea rojo:
+  // el rojo en esta app quiere decir "voltaje bajo".
+  var CIRCUITOS = {
+    naranja:  { n:"Aparato 1", col:"#7f4ac8" },
+    rojo:     { n:"Aparato 2", col:"#155c8e" },
+    celeste:  { n:"Aparato 3", col:"#e8a369" },
+    azul:     { n:"Aparato 4", col:"#1e8a6e" },
+    amarillo: { n:"Aparato 5", col:"#c2559a" },
+    violeta:  { n:"Aparato 6", col:"#7fba24" },
+    verde:    { n:"Aparato 7", col:"#9a5b2a" },
+    marron:   { n:"Aparato 8", col:"#4fb3d9" }
+  };
+  var ORDEN_CIRCUITOS = ["naranja","rojo","celeste","azul","amarillo","violeta","verde","marron"];
+  function colorCircuito(c){ return (CIRCUITOS[c] || {}).col || "#777"; }
+  function nombreCircuito(c){ return (CIRCUITOS[c] || {}).n || c; }
+
+  // cuál se está mirando solo (null = todos)
+  var circuitoElegido = null;
+
+  // cuántos kilómetros tiene cada circuito
+  function kmCircuitos(){
+    var m = {}, i, j;
+    for (i=0;i<CERCO_ELECTRICO.length;i++){
+      var ln = tramoCerco(CERCO_ELECTRICO[i]), d = 0;
+      for (j=0;j+1<ln.length;j++) d += metrosEntre(ln[j], ln[j+1]);
+      var c = CERCO_ELECTRICO[i].c;
+      m[c] = (m[c] || 0) + d;
     }
-    cont.style.display = "";
-    // Cada vez que se repinta el informe se arma un div nuevo. Si el mapa quedó colgado
-    // del div viejo, hay que tirarlo y rehacerlo: si no, el recuadro aparece vacío.
-    if (mapaInf){
-      var viejo = null;
-      try { viejo = mapaInf.getContainer(); } catch(e){ viejo = null; }
-      if (viejo !== cont){
-        try { mapaInf.remove(); } catch(e){}
-        mapaInf = null; capaMarcas = null;
+    var out = [];
+    for (var k in m) if (m.hasOwnProperty(k)) out.push({ c:k, km:m[k]/1000 });
+    out.sort(function(a,b){ return b.km - a.km; });
+    return out;
+  }
+
+  function metrosEntre(a, b){
+    var kx = Math.cos(a[0] * Math.PI / 180) * 111320, ky = 110574;
+    var dx = (b[1]-a[1]) * kx, dy = (b[0]-a[0]) * ky;
+    return Math.sqrt(dx*dx + dy*dy);
+  }
+
+  function tramoCerco(t){
+    var x = 0, y = 0, out = [], g = t.g;
+    for (var k = 0; k + 1 < g.length; k += 2){
+      x += g[k]; y += g[k+1];
+      out.push([y/1e5, x/1e5]);
+    }
+    return out;
+  }
+
+  // el rectángulo que encierra toda la estancia, para encuadrar el mapa
+  function bordeYpoti(){
+    var la1=90, lo1=180, la2=-90, lo2=-180;
+    for (var i=0;i<MAPA_YPOTI.length;i++){
+      var an = anillosPotrero(MAPA_YPOTI[i]);
+      for (var j=0;j<an.length;j++) for (var k=0;k<an[j].length;k++){
+        var c = an[j][k];
+        if (c[0]<la1) la1=c[0]; if (c[0]>la2) la2=c[0];
+        if (c[1]<lo1) lo1=c[1]; if (c[1]>lo2) lo2=c[1];
       }
     }
-    if (!mapaInf){
-      mapaInf = L.map("mapaInforme", { scrollWheelZoom:false }).setView(CENTRO, 12);
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        { maxZoom:19, attribution:"Esri" }).addTo(mapaInf);
-      capaMarcas = L.layerGroup().addTo(mapaInf);
+    return [[la1,lo1],[la2,lo2]];
+  }
+
+  function anillosPotrero(pol){
+    return (pol.g || []).map(function(enc){
+      var x = 0, y = 0, out = [];
+      for (var k = 0; k + 1 < enc.length; k += 2){
+        x += enc[k]; y += enc[k+1];
+        out.push([y/1e5, x/1e5]);   // Leaflet pide latitud y después longitud
+      }
+      return out;
+    });
+  }
+
+  // Pinta cada potrero del color que le toca según el informe que se esté mirando.
+  // valorDe(nombresDelPotrero) devuelve un número o null; colorDe(valor) devuelve el color.
+  function pintarPotreros(mapa, capaVieja, valorDe, colorDe, textoDe){
+    if (!window.L || !mapa) return null;
+    if (capaVieja){ try { mapa.removeLayer(capaVieja); } catch(e){} }
+    var capa = L.layerGroup();
+    for (var i = 0; i < MAPA_YPOTI.length; i++){
+      var pol = MAPA_YPOTI[i];
+      var contorno = (pol.c === "ypoti_limite");
+      var val = contorno ? null : valorDe(pol.p || []);
+      var color = contorno ? "#ffffff" : colorDe(val);
+      var anillos = anillosPotrero(pol);
+      var conDato = (val !== null && val !== undefined);
+      var forma = L.polygon(anillos, {
+        color: contorno ? "#ffffff" : (conDato ? color : "#ffffff"),
+        weight: contorno ? 2 : (conDato ? 1.6 : 0.7),
+        opacity: contorno ? 0.85 : (conDato ? 0.95 : 0.45),
+        fillColor: color,
+        fillOpacity: contorno ? 0 : (conDato ? 0.5 : 0),
+        lineJoin: "round"
+      });
+      if (!contorno){
+        var etiqueta = (pol.p && pol.p.length ? pol.p.join(" / ") : pol.n);
+        if (textoDe) etiqueta += textoDe(val);
+        forma.bindTooltip(etiqueta, { sticky:true });
+      }
+      capa.addLayer(forma);
     }
-    capaMarcas.clearLayers();
+    capa.addTo(mapa);
+    return capa;
+  }
+
+  var capaPots = null;
+
+  // Cuántas bajas tuvo cada potrero en el período, para pintar el mapa.
+  function colorBajas(n){
+    var e = getComputedStyle(document.documentElement);
+    if (n === null || !n) return e.getPropertyValue("--surface-2").trim() || "#e9e6df";
+    if (n >= 3) return e.getPropertyValue("--malo").trim() || "#b03028";
+    if (n === 2) return e.getPropertyValue("--s3").trim() || "#a8500a";
+    return e.getPropertyValue("--s2").trim() || "#d9ad00";
+  }
+
+
+  // ---------- mapa de los potreros ----------
+  // Se dibuja, no es una foto: fondo claro, potreros con línea fina y el nombre adentro,
+  // como el plano de la estancia. Anda sin señal porque no baja nada de internet.
+  var COL_FONDO = "#E7ECE1", COL_PASTO = "#D6DECF", COL_LINEA = "#56744A",
+      COL_BORDE = "#2b3a26", COL_TEXTO = "#1f2d1a";
+
+  function cajaMapa(){
+    var la1=90, lo1=180, la2=-90, lo2=-180;
+    for (var i=0;i<MAPA_YPOTI.length;i++){
+      var an = anillosPotrero(MAPA_YPOTI[i]);
+      for (var j=0;j<an.length;j++) for (var k=0;k<an[j].length;k++){
+        var c = an[j][k];
+        if (c[0]<la1) la1=c[0]; if (c[0]>la2) la2=c[0];
+        if (c[1]<lo1) lo1=c[1]; if (c[1]>lo2) lo2=c[1];
+      }
+    }
+    return { la1:la1, lo1:lo1, la2:la2, lo2:lo2 };
+  }
+
+  var CAJA = null;
+  function proyectar(lat, lon, W, H){
+    if (!CAJA) CAJA = cajaMapa();
+    var kx = Math.cos((CAJA.la1 + CAJA.la2) / 2 * Math.PI / 180);
+    var anchoG = (CAJA.lo2 - CAJA.lo1) * kx, altoG = (CAJA.la2 - CAJA.la1);
+    var esc = Math.min(W / anchoG, H / altoG) * 0.94;
+    var cx = W/2 + ((lon - (CAJA.lo1+CAJA.lo2)/2) * kx) * esc;
+    var cy = H/2 - ((lat - (CAJA.la1+CAJA.la2)/2)) * esc;
+    return [cx, cy];
+  }
+
+  // guarda lo dibujado para saber qué potrero se tocó
+  var zonasMapa = [];
+
+  function dibujarMapa(cv, valorDe, colorDe, textoDe, puntos, soloLineas){
+    if (!cv || !cv.getContext) return;
+    var W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    var g = cv.getContext("2d");
+    g.setTransform(dpr,0,0,dpr,0,0);
+    g.fillStyle = COL_FONDO; g.fillRect(0,0,W,H);
+    zonasMapa = [];
+
+    for (var i=0;i<MAPA_YPOTI.length;i++){
+      var pol = MAPA_YPOTI[i], contorno = (pol.c === "ypoti_limite");
+      var anillos = anillosPotrero(pol);
+      var val = contorno ? null : valorDe(pol.p || []);
+      var conDato = (val !== null && val !== undefined);
+
+      g.beginPath();
+      var puntosPol = [];
+      for (var j=0;j<anillos.length;j++){
+        for (var k=0;k<anillos[j].length;k++){
+          var q = proyectar(anillos[j][k][0], anillos[j][k][1], W, H);
+          if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]);
+          puntosPol.push(q);
+        }
+        g.closePath();
+      }
+
+      if (contorno){
+        g.strokeStyle = COL_BORDE; g.lineWidth = 2; g.stroke();
+        continue;
+      }
+
+      if (soloLineas){
+        // en el mapa del choque el campo queda apagado: lo que se pinta es el alambrado
+        g.strokeStyle = "rgba(120,130,115,.35)";
+        g.lineWidth = 0.5;
+        g.stroke();
+      } else {
+        g.fillStyle = conDato ? colorDe(val) : COL_PASTO;
+        g.globalAlpha = conDato ? 0.78 : 1;
+        g.fill();
+        g.globalAlpha = 1;
+        g.strokeStyle = COL_LINEA; g.lineWidth = 0.8; g.stroke();
+      }
+
+      zonasMapa.push({ pts:puntosPol, nombre:(pol.p && pol.p.length ? pol.p.join(" / ") : pol.n),
+                       texto: textoDe ? textoDe(val) : "" });
+
+      // el nombre, solo si el potrero da el ancho
+      var cen = centroDe(puntosPol);
+      if (cen.ancho > (soloLineas ? 48 : 34)){
+        var et = (pol.p && pol.p.length ? pol.p[0] : pol.n);
+        g.font = "600 " + (soloLineas ? 8.5 : (cen.ancho > 58 ? 11 : 9)) + "px " + getComputedStyle(document.body).fontFamily;
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillStyle = "rgba(255,255,255,.75)";
+        g.lineWidth = 2.5; g.strokeStyle = "rgba(255,255,255,.75)";
+        g.strokeText(et, cen.x, cen.y);
+        g.fillStyle = soloLineas ? "rgba(60,72,58,.6)" : COL_TEXTO;
+        g.fillText(et, cen.x, cen.y);
+      }
+    }
+
+    // el alambrado eléctrico, encima del plano
+    if (soloLineas){
+      var porCircuito = (soloLineas === "CIRCUITO");
+      g.lineCap = "round"; g.lineJoin = "round";
+      // primero los tramos sin medir, para que los medidos queden arriba
+      for (var vuelta = 0; vuelta < 2; vuelta++){
+        for (var t = 0; t < CERCO_ELECTRICO.length; t++){
+          var tr = CERCO_ELECTRICO[t];
+          var v = valorDe(tr.p || []);
+          var hay = porCircuito || (v !== null && v !== undefined);
+          if (vuelta === 0 ? hay : !hay) continue;
+          var ln = tramoCerco(tr);
+          g.beginPath();
+          for (var u = 0; u < ln.length; u++){
+            var qq = proyectar(ln[u][0], ln[u][1], W, H);
+            if (u) g.lineTo(qq[0], qq[1]); else g.moveTo(qq[0], qq[1]);
+          }
+          if (hay){
+            var apagado = porCircuito && circuitoElegido && (tr.c !== circuitoElegido);
+            if (apagado){
+              g.strokeStyle = "rgba(120,130,115,.30)"; g.lineWidth = 1.8; g.stroke();
+            } else {
+              g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 5.5; g.stroke();
+              g.strokeStyle = porCircuito ? (colorCircuito(tr.c)) : colorDe(v);
+              g.lineWidth = 3.2; g.stroke();
+            }
+          } else {
+            g.strokeStyle = "rgba(90,100,88,.55)"; g.lineWidth = 1.6; g.stroke();
+          }
+        }
+      }
+    }
+
+    // el número de cada aparato, arriba de su circuito
+    if (soloLineas === "CIRCUITO"){
+      var centros = {};
+      for (var t2=0;t2<CERCO_ELECTRICO.length;t2++){
+        var tr2 = CERCO_ELECTRICO[t2];
+        if (circuitoElegido && tr2.c !== circuitoElegido) continue;
+        var ln2 = tramoCerco(tr2);
+        var ce = centros[tr2.c] || (centros[tr2.c] = { x:0, y:0, n:0 });
+        for (var u2=0;u2<ln2.length;u2++){
+          var q2 = proyectar(ln2[u2][0], ln2[u2][1], W, H);
+          ce.x += q2[0]; ce.y += q2[1]; ce.n++;
+        }
+      }
+      for (var cc2 in centros) if (centros.hasOwnProperty(cc2)){
+        var c2 = centros[cc2], cx = c2.x/c2.n, cy = c2.y/c2.n;
+        var num = nombreCircuito(cc2).replace(/\D/g, "");
+        g.beginPath(); g.arc(cx, cy, 9.5, 0, Math.PI*2);
+        g.fillStyle = colorCircuito(cc2); g.fill();
+        g.lineWidth = 2; g.strokeStyle = "rgba(255,255,255,.95)"; g.stroke();
+        g.font = "700 11px " + getComputedStyle(document.body).fontFamily;
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillStyle = "#fff"; g.fillText(num, cx, cy + 0.5);
+      }
+    }
+
+    // las bajas, encima
+    if (puntos && puntos.length){
+      for (var m=0;m<puntos.length;m++){
+        var pt = puntos[m];
+        var c2 = proyectar(pt.lat, pt.lon, W, H);
+        g.beginPath();
+        g.arc(c2[0], c2[1], pt.apagado ? 3.2 : 4.4, 0, Math.PI*2);
+        g.fillStyle = pt.color;
+        g.globalAlpha = pt.apagado ? 0.45 : 1;
+        g.fill();
+        g.globalAlpha = 1;
+        g.lineWidth = 1.4; g.strokeStyle = "rgba(255,255,255,.9)"; g.stroke();
+      }
+    }
+  }
+
+  function centroDe(pts){
+    var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+    for (var i=0;i<pts.length;i++){
+      if (pts[i][0]<x1) x1=pts[i][0]; if (pts[i][0]>x2) x2=pts[i][0];
+      if (pts[i][1]<y1) y1=pts[i][1]; if (pts[i][1]>y2) y2=pts[i][1];
+    }
+    return { x:(x1+x2)/2, y:(y1+y2)/2, ancho:(x2-x1), alto:(y2-y1) };
+  }
+
+  function dentroDe(pts, x, y){
+    var dentro = false;
+    for (var i=0, j=pts.length-1; i<pts.length; j=i++){
+      var xi=pts[i][0], yi=pts[i][1], xj=pts[j][0], yj=pts[j][1];
+      if (((yi>y) !== (yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) dentro = !dentro;
+    }
+    return dentro;
+  }
+
+  function tocarMapa(cv, ev, donde){
+    var caja = cv.getBoundingClientRect();
+    var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - caja.left;
+    var y = (ev.touches ? ev.touches[0].clientY : ev.clientY) - caja.top;
+    for (var i=zonasMapa.length-1;i>=0;i--){
+      if (dentroDe(zonasMapa[i].pts, x, y)){
+        $(donde).textContent = zonasMapa[i].nombre + zonasMapa[i].texto;
+        return;
+      }
+    }
+    $(donde).textContent = "Tocá un potrero para ver su dato.";
+  }
+
+  function pintarMapaInforme(filas){
+    var cv = document.getElementById("mapaInforme");
+    if (!cv) return;
+
+    var cuentaPot = {};
+    filas.forEach(function(f){
+      var k = clavePot(f.POTRERO);
+      cuentaPot[k] = (cuentaPot[k] || 0) + 1;
+    });
+
+    function valor(pots){
+      var n = 0;
+      for (var i=0;i<pots.length;i++) n += (cuentaPot[clavePot(pots[i])] || 0);
+      return n ? n : null;
+    }
+    function color(n){
+      if (n >= 3) return "#c0392b";
+      if (n === 2) return "#d2691e";
+      return "#d9a300";
+    }
+    function texto(n){ return n ? (" · " + n + (n===1 ? " baja" : " bajas")) : " · sin bajas"; }
+
     var estilo = getComputedStyle(document.documentElement);
     var puntos = [];
-    conPunto.forEach(function(f){
-      var color = estilo.getPropertyValue(VAR_COLOR[f.CATEGORIA] || "--s1").trim() || "#c62f22";
+    filas.forEach(function(f){
       var la = Number(f.LAT), lo = Number(f.LON);
-      if (isNaN(la) || isNaN(lo)) return;
-      puntos.push([la, lo]);
-      var forma = FORMA[f.CATEGORIA] || "circulo";
-      var apagado = f.ESTADO === "RESUELTO";
-      var estiloMarca = forma === "triangulo"
-        ? 'border-bottom:16px solid ' + color + ';'
-        : 'width:16px;height:16px;background:' + color + ';';
-      var icono = L.divIcon({
-        className: "",
-        html: '<div class="marca-mapa ' + forma + '" style="' + estiloMarca
-            + (apagado ? 'opacity:.5;' : '') + '"></div>',
-        iconSize: [20, 20], iconAnchor: [10, 10]
-      });
-      L.marker([la, lo], { icon: icono })
-        .bindPopup(esc(f.POTRERO) + "<br>" + esc(f.CATEGORIA) + "<br>" + esc(corta(f.FECHA))
-          + (apagado ? "<br>Arreglado" : "<br>Pendiente")).addTo(capaMarcas);
+      if (!f.LAT || !f.LON || isNaN(la) || isNaN(lo)) return;
+      puntos.push({ lat:la, lon:lo, apagado:(f.ESTADO === "RESUELTO"),
+                    color: estilo.getPropertyValue(VAR_COLOR[f.CATEGORIA] || "--s1").trim() || "#c62f22" });
     });
-    if (puntos.length) mapaInf.fitBounds(puntos, { padding:[30,30], maxZoom:15 });
-    setTimeout(function(){ mapaInf.invalidateSize(); }, 200);
+
+    dibujarMapa(cv, valor, color, texto, puntos);
+    cv.onclick = function(ev){ tocarMapa(cv, ev, "pieAgua"); };
+    setTimeout(function(){ dibujarMapa(cv, valor, color, texto, puntos); }, 150);
   }
 
   // En el informe los bebederos van aparte, al final, para no mezclarlos con las bajas de agua.
@@ -1687,6 +2875,23 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   }
 
   function pintarInforme(){
+    var r0 = rango();
+    if (queInforme === "CHOQUE"){
+      $("informe").innerHTML = '<h2 class="sec" id="tituloInforme" style="margin-top:18px">Choque eléctrico · '+esc(r0.nombre)+'</h2>'
+                             + htmlInformeChoque(r0.desde, r0.hasta);
+      pintarMapaChoque();
+      traerChoque();
+      return;
+    }
+    if (queInforme === "LIMPIEZA"){
+      $("informe").innerHTML = '<h2 class="sec" id="tituloInforme" style="margin-top:18px">Limpieza de bebederos · '+esc(r0.nombre)+'</h2>'
+                             + bloqueLimpiezaInforme();
+      return;
+    }
+    pintarInformeAgua();
+  }
+
+  function pintarInformeAgua(){
     var r = rango(), filas = delPeriodo(), i;
     var resueltas = filas.filter(function(f){ return f.ESTADO==="RESUELTO"; });
     var pend = filas.filter(function(f){ return f.ESTADO!=="RESUELTO"; });
@@ -1759,8 +2964,9 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       +   '<div class="tile"><b>'+(prom===null?"—":prom.toFixed(1))+'</b><span>Días promedio de arreglo</span></div>'
       + '</div>'
       + '<div class="card"><h2 class="sec" style="margin:0">Mapa del período</h2>'
-      +   '<div id="mapaInforme"></div>'
-      +   '<p class="mapa-nota" style="padding:8px 0 0;margin:0">Cada punto es una baja. El color es el tipo de problema; los arreglados se ven más apagados.</p>'
+      +   '<canvas class="lienzo-mapa" id="mapaInforme"></canvas>'
+          +   '<p class="pie-mapa" id="pieAgua">Tocá un potrero para ver cuántas bajas tuvo.</p>'
+      +   '<p class="mapa-nota" style="padding:8px 0 0;margin:0">El potrero se pinta según cuántas bajas tuvo: amarillo una, naranja dos, rojo tres o más. Cada punto es una baja.</p>'
       +   leyenda
       + '</div>'
       + '<div class="card"><h2 class="sec" style="margin:0">Reparto por tipo de problema</h2>'
@@ -1768,7 +2974,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       + '</div>'
       + '<div class="card"><h2 class="sec" style="margin:0">Cantidad por tipo</h2>'+barras(porTipo,null)+'</div>'
       + '<div class="card"><h2 class="sec" style="margin:0">Potreros que más dieron problema</h2>'+barras(porPotrero,"--s1")+'</div>'
-      + hSem + hViejas + bloqueLimpiezaInforme();
+      + hSem + hViejas;
 
     pintarMapaInforme(filas);
   }
@@ -1837,6 +3043,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
 
   datos = normalizar(leer(K_CACHE, []) || []);
   autor = leer(K_AUTOR, "") || "";
+  datosChoque = leer(K_CHOQUE, []) || [];
   $("fecha").value = hoyISO();
   $("fechaL").value = hoyISO();
   var ini = fechasAtajo("7");
@@ -1846,6 +3053,8 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   function mostrarAutor(){
     $("quienSoy").textContent = autor ? ("· "+autor) : "· Agua y bebederos";
     $("quienMenu").textContent = autor ? ("Cargando como "+autor) : "Nadie cargó su nombre todavía";
+    $("itemChoque").hidden = !puedeChoque();
+    $("tiChoque").hidden = !puedeChoque();
     $("pedirNombre").hidden = !!autor;
     $("form").hidden = !autor;
     $("formLimpieza").hidden = !autor;
@@ -1959,6 +3168,18 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
         fotoLimp = b64;
         $("miniLimp").src = b64; $("miniLimp").hidden = false;
         $("fotoTxtL").textContent = "Foto lista";
+      } else if (destino === "arreglo"){
+        fotoArreglo = b64;
+        $("miniArreglo").src = b64; $("miniArreglo").hidden = false;
+        $("fotoTxtCA").textContent = "Foto lista";
+      } else if (destino === "medidor"){
+        fotoMedidor = b64;
+        $("miniMedidor").src = b64; $("miniMedidor").hidden = false;
+        leerFotoMedidor(b64);
+      } else if (destino === "choque"){
+        fotoChoque = b64;
+        $("miniChoque").src = b64; $("miniChoque").hidden = false;
+        $("fotoTxtC").textContent = "Foto lista";
       } else if (destino === "marca"){
         fotoMarca = b64;
         $("miniMarca").src = b64; $("miniMarca").hidden = false;
@@ -1999,16 +3220,16 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     var obs = $("obs").value.trim();
 
     var payload = { accion:"nueva", fila:{
-      id:tal(id), fecha:tal(fecha), potrero:pot.toUpperCase(), categoria:tipoSel,
+      id:tal(id), fecha:tal(fecha), potrero:potOficial(pot), categoria:tipoSel,
       obs:obs, lat:tal(lat), lon:tal(lon), autor:autor, foto:fotoCarga
     }};
 
-    datos.push({ ID:id, FECHA:fecha, POTRERO:pot.toUpperCase(), CATEGORIA:tipoSel, OBSERVACION:obs,
+    datos.push({ ID:id, FECHA:fecha, POTRERO:potOficial(pot), CATEGORIA:tipoSel, OBSERVACION:obs,
                  LAT:lat, LON:lon, CARGADO_POR:autor, ESTADO:"PENDIENTE",
                  RESUELTO_POR:"", FECHA_ARREGLO:"", NOTA_ARREGLO:"", FOTO:"", FOTO_ARREGLO:"" });
     guardar(K_CACHE, datos);
     limpiarForm(); pintarCuentas();
-    aviso("Guardado: " + pot.toUpperCase());
+    aviso("Guardado: " + potOficial(pot));
 
     mandar(payload).then(function(){ marcarEstado(true,"Al día"); pintarTodo(); })
       .catch(function(){ encolar(payload); marcarEstado(false, "Esperando señal"); });
@@ -2017,7 +3238,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   // ---------- guardar un trabajo hecho ----------
   $("formLimpieza").addEventListener("submit", function(ev){
     ev.preventDefault();
-    var pot = $("potreroL").value.trim().toUpperCase();
+    var pot = potOficial($("potreroL").value);
     if (!pot){ $("potreroL").focus(); return; }
     var planta = tipoLimpSel === CAT_PLANTAS;
     if (!fotoLimp){
@@ -2033,7 +3254,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     // en vez de abrir una fila nueva. Así no queda figurando como pendiente.
     var tipoEncargo = planta ? CAT_PENDP : CAT_PEND;
     var marcada = pendientesLimp().filter(function(f){
-      return String(f.POTRERO).toUpperCase() === pot && f.CATEGORIA === tipoEncargo;
+      return clavePot(f.POTRERO) === clavePot(pot) && f.CATEGORIA === tipoEncargo;
     })[0];
 
     if (marcada){
@@ -2058,7 +3279,9 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
 
     guardar(K_CACHE, datos);
     limpiarFormL(); pintarLimpieza(); pintarCuentas();
-    aviso((planta ? "Cambio de plantas guardado: " : "Limpieza guardada: ") + pot);
+    aviso(marcada
+      ? ((planta ? "Plantas cambiadas en " : "Pileta limpiada en ") + pot + ": sale de la lista")
+      : ((planta ? "Cambio de plantas guardado: " : "Limpieza guardada: ") + pot));
 
     mandar(payload).then(function(){ marcarEstado(true,"Al día"); pintarTodo(); })
       .catch(function(){ encolar(payload); marcarEstado(false, "Esperando señal"); });
@@ -2099,11 +3322,11 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   }
 
   function marcarPileta(pot, tipo){
-    pot = String(pot||"").trim().toUpperCase();
+    pot = potOficial(pot);
     if (!pot) return;
     tipo = tipo || CAT_PEND;
     var yaEsta = pendientesLimp().some(function(f){
-      return String(f.POTRERO).toUpperCase() === pot && f.CATEGORIA === tipo;
+      return clavePot(f.POTRERO) === clavePot(pot) && f.CATEGORIA === tipo;
     });
     if (yaEsta){
       aviso(pot + (tipo === CAT_PENDP ? " ya está encargada para plantas" : " ya está en la lista"), true);
@@ -2482,6 +3705,258 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     mandar(payload).then(function(){ marcarEstado(true,"Al día"); pintarTodo(); })
       .catch(function(){ encolar(payload); marcarEstado(false, "Esperando señal"); });
   }
+
+  $("filtroPot").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-vp]") : null;
+    if (!b) return;
+    verPot = b.getAttribute("data-vp");
+    var bs = this.querySelectorAll("button");
+    for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", String(bs[i]===b));
+    pintarChoquePot();
+  });
+
+  // del potrero bajo se pasa derecho a anotar el arreglo, con el potrero ya puesto
+  $("listaChoquePot").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-arr]") : null;
+    if (!b) return;
+    var pot = b.getAttribute("data-arr");
+    verChoque = "ARREGLO";
+    var bs = $("filtroChoque").querySelectorAll("button");
+    for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", String(bs[i].getAttribute("data-verc") === "ARREGLO"));
+    pintarChoque();
+    $("potreroCA").value = pot;
+    $("fechaCA").value = $("fechaCA").value || hoyISO();
+    window.scrollTo(0,0);
+    aviso("Anotá qué le hiciste a " + pot);
+  });
+
+  // ---------- arreglos del cerco ----------
+  $("piezasCA").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".tipo") : null;
+    if (!b) return;
+    var ts = this.querySelectorAll(".tipo");
+    for (var i=0;i<ts.length;i++) ts[i].setAttribute("aria-pressed","false");
+    b.setAttribute("aria-pressed","true");
+    piezaSel = b.getAttribute("data-pz");
+  });
+
+  $("btnCamaraCA").addEventListener("click", function(){ pedirFoto("arreglo", true); });
+  $("btnGaleriaCA").addEventListener("click", function(){ pedirFoto("arreglo", false); });
+  $("btnCamaraMed").addEventListener("click", function(){ pedirFoto("medidor", true); });
+  $("btnGaleriaMed").addEventListener("click", function(){ pedirFoto("medidor", false); });
+
+  $("btnUbicCA").addEventListener("click", function(){
+    if (!navigator.geolocation){ aviso("Este teléfono no da ubicación", true); return; }
+    $("ubicTxtCA").textContent = "Buscando señal del GPS...";
+    navigator.geolocation.getCurrentPosition(function(p){
+      ubicArreglo = { lat:p.coords.latitude.toFixed(6), lon:p.coords.longitude.toFixed(6) };
+      $("ubicTxtCA").textContent = "Ubicación marcada: " + ubicArreglo.lat + ", " + ubicArreglo.lon;
+    }, function(){
+      $("ubicTxtCA").textContent = "No se pudo marcar. Probá de nuevo a cielo abierto.";
+      aviso("No se pudo tomar la ubicación", true);
+    }, { enableHighAccuracy:true, timeout:15000, maximumAge:0 });
+  });
+
+  $("listaKit").addEventListener("click", function(ev){
+    var f = ev.target.closest ? ev.target.closest("tr[data-kit]") : null;
+    if (f) abrirFormKit(f.getAttribute("data-kit"));
+  });
+
+  ["placaK","aparatoK","bateriaK","controlK"].forEach(function(id){
+    $(id).addEventListener("input", avisarFormKit);
+  });
+
+  $("cancelKit").addEventListener("click", function(){
+    $("formKit").hidden = true; kitEditando = null; kitAbierto = null; pintarKit();
+  });
+
+  $("formKit").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!kitEditando) return;
+    guardarChoque({ id:String(Date.now())+String(Math.floor(Math.random()*1000)),
+                    fecha:($("fechaK").value || hoyISO()), potrero:kitEditando, tipo:"KIT",
+                    kv:"", amperios:"", obs:$("obsK").value.trim(), pieza:"",
+                    placa:Number($("placaK").value)||"", aparato:Number($("aparatoK").value)||"",
+                    bateria:Number($("bateriaK").value)||"", control:Number($("controlK").value)||"",
+                    lat:"", lon:"", autor:autor, foto:"" });
+    $("formKit").hidden = true;
+    var u = kitEditando; kitEditando = null; kitAbierto = null;
+    pintarKit();
+    aviso("Kit actualizado: " + u);
+  });
+
+  $("formArreglo").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var pot = potOficial($("potreroCA").value);
+    if (!pot){ $("potreroCA").focus(); return; }
+    if (!fotoArreglo){ aviso("Falta la foto del arreglo", true); return; }
+    if (!ubicArreglo){ aviso("Falta marcar la ubicación con el GPS", true); return; }
+
+    guardarChoque({ id:String(Date.now())+String(Math.floor(Math.random()*1000)),
+                    fecha:($("fechaCA").value || hoyISO()), potrero:pot, tipo:"ARREGLO",
+                    kv:"", amperios:"", obs:$("obsCA").value.trim(), pieza:piezaSel,
+                    lat:ubicArreglo.lat, lon:ubicArreglo.lon, autor:autor, foto:fotoArreglo });
+
+    fotoArreglo = ""; ubicArreglo = null;
+    $("potreroCA").value = ""; $("obsCA").value = "";
+    $("miniArreglo").hidden = true; $("miniArreglo").removeAttribute("src");
+    $("fotoTxtCA").textContent = "Obligatoria: sacale la foto a lo que se cambió";
+    $("ubicTxtCA").textContent = "Obligatoria: se marca con el GPS, parado donde se hizo el trabajo";
+    aviso("Arreglo guardado: " + pot + " · " + piezaSel);
+  });
+
+  // ---------- leer la foto del medidor ----------
+  function leerFotoMedidor(b64){
+    $("fotoTxtMed").textContent = "Leyendo la foto...";
+    mandar({ hoja:"CHOQUE", accion:"leerFoto", foto:b64 }).then(function(j){
+      if (j && j.lectura && (j.lectura.kv || j.lectura.kv === 0)){
+        $("kvC").value = j.lectura.kv;
+        if (j.lectura.amperios || j.lectura.amperios === 0) $("ampC").value = j.lectura.amperios;
+        $("fotoTxtMed").textContent = "Leído: " + String(j.lectura.kv).replace(".", ",") + " kV. Revisá que esté bien.";
+        aviso("Leído de la foto: " + String(j.lectura.kv).replace(".", ",") + " kV");
+      } else {
+        $("fotoTxtMed").textContent = "No se pudo leer el número. Escribilo a mano.";
+      }
+    }).catch(function(){
+      $("fotoTxtMed").textContent = "No se pudo leer la foto. Escribí el número a mano.";
+    });
+  }
+
+  // ---------- eventos del choque ----------
+  document.addEventListener("click", function(ev){
+    var fc = ev.target.closest ? ev.target.closest("#kmPorAparato .fila[data-circ]") : null;
+    if (fc){
+      var cc = fc.getAttribute("data-circ");
+      circuitoElegido = (circuitoElegido === cc) ? null : cc;
+      pintarMapaChoque();
+      var fs = document.querySelectorAll("#kmPorAparato .fila[data-circ]");
+      for (var i2=0;i2<fs.length;i2++){
+        fs[i2].style.opacity = (!circuitoElegido || fs[i2] === fc) ? "1" : "0.4";
+      }
+      return;
+    }
+    var b = ev.target.closest ? ev.target.closest("#vistaMapaChoque button[data-vm]") : null;
+    if (!b) return;
+    vistaMapaChoque = b.getAttribute("data-vm");
+    circuitoElegido = null;
+    var bs = b.parentNode.querySelectorAll("button");
+    for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", String(bs[i] === b));
+    pintarMapaChoque();
+  });
+
+  $("filtroChoque").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-verc]") : null;
+    if (!b) return;
+    verChoque = b.getAttribute("data-verc");
+    var bs = this.querySelectorAll("button");
+    for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", String(bs[i]===b));
+    pintarChoque();
+  });
+
+  $("btnCamaraC").addEventListener("click", function(){ pedirFoto("choque", true); });
+  $("btnGaleriaC").addEventListener("click", function(){ pedirFoto("choque", false); });
+
+  // En el choque la ubicación va solo por GPS: nada de elegir en el mapa.
+  $("btnUbicC").addEventListener("click", function(){
+    if (!navigator.geolocation){ aviso("Este teléfono no da ubicación", true); return; }
+    $("ubicTxtC").textContent = "Buscando señal del GPS...";
+    navigator.geolocation.getCurrentPosition(function(p){
+      ubicChoque = { lat:p.coords.latitude.toFixed(6), lon:p.coords.longitude.toFixed(6) };
+      $("ubicTxtC").textContent = "Ubicación marcada: " + ubicChoque.lat + ", " + ubicChoque.lon;
+    }, function(){
+      $("ubicTxtC").textContent = "No se pudo marcar. Probá de nuevo a cielo abierto.";
+      aviso("No se pudo tomar la ubicación", true);
+    }, { enableHighAccuracy:true, timeout:15000, maximumAge:0 });
+  });
+
+  function guardarChoque(d){
+    var payload = { hoja:"CHOQUE", accion:"nueva", fila:{
+      id:tal(d.id), fecha:tal(d.fecha), potrero:d.potrero, tipo:d.tipo,
+      kv:tal(d.kv), amperios:tal(d.amperios), obs:d.obs, pieza:d.pieza || "",
+      lat:tal(d.lat), lon:tal(d.lon), autor:d.autor, foto:d.foto,
+      placa:tal(d.placa), aparato:tal(d.aparato), bateria:tal(d.bateria),
+      controlador:tal(d.control) } };
+    datosChoque.push({ ID:d.id, FECHA:d.fecha, POTRERO:d.potrero, TIPO:d.tipo,
+                       KV:d.kv, AMPERIOS:d.amperios, OBSERVACION:d.obs, PIEZA:d.pieza || "",
+                       PLACA:(d.placa === undefined ? "" : d.placa),
+                       APARATO:(d.aparato === undefined ? "" : d.aparato),
+                       BATERIA:(d.bateria === undefined ? "" : d.bateria),
+                       CONTROLADOR:(d.control === undefined ? "" : d.control),
+                       LAT:d.lat, LON:d.lon, CARGADO_POR:d.autor,
+                       ESTADO:(d.tipo === "PROBLEMA" ? "PENDIENTE" : ""),
+                       RESUELTO_POR:"", FECHA_ARREGLO:"", FOTO:"", FOTO_ARREGLO:"" });
+    guardar(K_CHOQUE, datosChoque);
+    pintarChoque();
+    mandar(payload).then(function(){ marcarEstado(true,"Al día"); pintarChoque(); })
+      .catch(function(){ encolar(payload); marcarEstado(false, "Esperando señal"); });
+  }
+
+  $("formChoque").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var pot = potOficial($("potreroC").value);
+    if (!pot){ $("potreroC").focus(); return; }
+    var kv = parseFloat(String($("kvC").value).replace(",", "."));
+    if (isNaN(kv)){ aviso("Falta el voltaje", true); $("kvC").focus(); return; }
+    var amp = String($("ampC").value).trim().replace(",", ".");
+
+    guardarChoque({ id:String(Date.now())+String(Math.floor(Math.random()*1000)),
+                    fecha:($("fechaC").value || hoyISO()), potrero:pot, tipo:"MEDICION",
+                    kv:kv, amperios:amp, obs:"", lat:"", lon:"", autor:autor, foto:"" });
+
+    // la fecha y el foco quedan listos para el punto siguiente de la recorrida
+    $("potreroC").value = ""; $("kvC").value = ""; $("ampC").value = "";
+    $("potreroC").focus();
+    aviso(pot + ": " + String(kv).replace(".", ",") + " kV");
+  });
+
+  $("formChoqueProb").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var pot = potOficial($("potreroCP").value);
+    if (!pot){ $("potreroCP").focus(); return; }
+    if (!fotoChoque){ aviso("Falta la foto del problema", true); return; }
+    if (!ubicChoque){ aviso("Falta marcar la ubicación con el GPS", true); return; }
+
+    guardarChoque({ id:String(Date.now())+String(Math.floor(Math.random()*1000)),
+                    fecha:($("fechaCP").value || hoyISO()), potrero:pot, tipo:"PROBLEMA",
+                    kv:"", amperios:"", obs:$("obsCP").value.trim(),
+                    lat:ubicChoque.lat, lon:ubicChoque.lon, autor:autor, foto:fotoChoque });
+
+    fotoChoque = ""; ubicChoque = null;
+    $("potreroCP").value = ""; $("obsCP").value = "";
+    $("miniChoque").hidden = true; $("miniChoque").removeAttribute("src");
+    $("fotoTxtC").textContent = "Obligatoria: sacale la foto a lo que encontraste";
+    $("ubicTxtC").textContent = "Obligatoria: se marca con el GPS, parado donde está el problema";
+    aviso("Problema de cerco guardado: " + pot);
+  });
+
+  $("listaChoqueProb").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-cfix]") : null;
+    if (!b) return;
+    var id = b.getAttribute("data-cfix");
+    for (var i=0;i<datosChoque.length;i++){
+      if (String(datosChoque[i].ID) === String(id)){
+        datosChoque[i].ESTADO = "RESUELTO";
+        datosChoque[i].RESUELTO_POR = autor;
+        datosChoque[i].FECHA_ARREGLO = hoyISO();
+      }
+    }
+    guardar(K_CHOQUE, datosChoque);
+    pintarChoque();
+    var payload = { hoja:"CHOQUE", accion:"resolver", id:id, resueltoPor:autor,
+                    fechaArreglo:tal(hoyISO()), foto:"" };
+    mandar(payload).then(function(){ marcarEstado(true,"Al día"); })
+      .catch(function(){ encolar(payload); marcarEstado(false, "Esperando señal"); });
+    aviso("Marcado como arreglado");
+  });
+
+  $("tipoInforme").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-ti]") : null;
+    if (!b) return;
+    queInforme = b.getAttribute("data-ti");
+    var bs = this.querySelectorAll("button");
+    for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", String(bs[i]===b));
+    pintarInforme();
+  });
 
   $("periodos").addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest("button[data-per]") : null;
