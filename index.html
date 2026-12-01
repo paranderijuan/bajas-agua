@@ -196,6 +196,17 @@ li.fila-desliz.abierta .zona-acciones{opacity:1}
   box-shadow:0 1px 3px rgba(0,0,0,.14)}
 /* los atajos de fecha son los únicos que van de a dos: no entran en una fila */
 #periodos{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+/* el aviso al celular, abajo del menú */
+.lat-avisos{margin:auto 0 10px;padding:0 14px}
+.lat-avisos button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  color:var(--fg);font-family:var(--font-display);font-size:14.5px;font-weight:600;
+  padding:9px 12px;cursor:pointer;text-align:left}
+.lat-avisos button svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lat-avisos button[data-on="si"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.lat-avisos em{display:block;font-style:normal;font-size:11.5px;color:var(--fg-soft);
+  margin-top:6px;line-height:1.3}
 /* el choque tiene cinco solapas: tres arriba y dos abajo */
 #filtroChoque{grid-auto-flow:row;grid-template-columns:repeat(6,1fr)}
 #filtroChoque button{grid-column:span 2}
@@ -487,7 +498,6 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   <section id="pantallaLimpieza" hidden>
     <div class="periodos" id="filtroLimpieza" style="margin-top:14px">
       <button type="button" data-verl="FALTA" aria-pressed="true">Falta</button>
-      <button type="button" data-verl="CARGAR" aria-pressed="false">Ya lo hice</button>
       <button type="button" data-verl="HOY" aria-pressed="false">Hoy</button>
       <button type="button" data-verl="POTRERO" aria-pressed="false">Potreros</button>
     </div>
@@ -529,9 +539,11 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       <ul class="lista" id="listaFalta"></ul>
       <p class="pista-desliz" id="pistaDeslizF" hidden>Para borrar un encargo equivocado, arrastralo hacia la izquierda.</p>
       <div class="vacio" id="vacioFalta" hidden>No hay ningún trabajo encargado.</div>
-    </div>
+      <div class="acciones">
+        <button class="chico" type="button" id="btnFueraLista">Limpié algo que no estaba en la lista</button>
+      </div>
 
-    <!-- ---- cargar un trabajo hecho ---- -->
+    <!-- ---- cargar algo que nadie encargó: se abre con el botón de arriba ---- -->
     <div id="limpCargar" hidden>
       <form class="card" id="formLimpieza" autocomplete="off">
         <div class="campo">
@@ -572,8 +584,9 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
         <button class="grande" type="submit">Guardar</button>
       </form>
       <p class="mapa-nota" style="padding:12px 2px 0;margin:0">
-        Lo que cargaste hoy lo ves en <b>Falta hacer</b>. El historial de cada pileta, con las
-        fotos, está en <b>Por potrero</b>.</p>
+        Esto es solo para lo que nadie encargó. Si el trabajo está en la lista de arriba,
+        cerralo con su botón <b>Ya lo limpié</b>, si no te va a volver a aparecer.</p>
+      </div>
     </div>
 
     <div id="limpPotrero" hidden></div>
@@ -863,6 +876,14 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     </button>
   </div>
 
+  <div class="lat-avisos">
+    <button type="button" id="btnAvisos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a5 5 0 0 0-5 5v3.3L5.5 15h13L17 11.5V8.2a5 5 0 0 0-5-5Z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
+      <span id="txtAvisos">Avisarme al celular</span>
+    </button>
+    <em id="pieAvisos">Para enterarte apenas se carga un problema.</em>
+  </div>
+
   <div class="lat-pie">
     <b>Rural Bioenergía</b>
     <span>Deslizá desde el borde izquierdo para abrir este menú.</span>
@@ -878,6 +899,129 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   "use strict";
 
   var API = "https://script.google.com/macros/s/AKfycbzMwrca1wiIFyp0PRNpN4ZbuehHwIPbkg9l7dQtZ58WbBex6IcPC4otlOBu4cuHT0S1/exec";
+
+  // ---------- avisos al celular ----------
+  // Usa el aviso del propio celular (el mismo que usa WhatsApp), a través de
+  // Firebase Cloud Messaging. Las tres claves salen del proyecto de Firebase de la
+  // estancia; ninguna es secreta, son las que cualquier app web lleva adentro.
+  var FCM_PROYECTO = "ypoti-44cf5";
+  var FCM_APP = "1:611088971026:web:adce2a1174750984bc2fcb";
+  var FCM_CLAVE_WEB = "";
+  var FCM_CLAVE_AVISOS = "";
+  var K_AVISOS = "ypoti.avisos";
+
+  function avisosSePuede(){
+    return !!(FCM_PROYECTO && FCM_APP && FCM_CLAVE_WEB && FCM_CLAVE_AVISOS)
+        && ("Notification" in window)
+        && ("serviceWorker" in navigator)
+        && ("PushManager" in window);
+  }
+
+  // la clave viene en base64 de url y el navegador la pide en bytes
+  function claveEnBytes(txt){
+    var limpio = (txt + "=".repeat((4 - txt.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+    var cruda = atob(limpio), bytes = new Uint8Array(cruda.length);
+    for (var i = 0; i < cruda.length; i++) bytes[i] = cruda.charCodeAt(i);
+    return bytes;
+  }
+
+  function enBase64(buf){
+    var b = new Uint8Array(buf), t = "";
+    for (var i = 0; i < b.length; i++) t += String.fromCharCode(b[i]);
+    return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  // Google pide primero un "permiso de instalación" de este celular, y recién
+  // después entrega el token al que se le mandan los avisos.
+  function permisoInstalacion(){
+    var azar = new Uint8Array(17);
+    (window.crypto || window.msCrypto).getRandomValues(azar);
+    azar[0] = 0x70 + (azar[0] % 0x10);
+    var fid = enBase64(azar).substring(0, 22);
+    return fetch("https://firebaseinstallations.googleapis.com/v1/projects/"
+                 + FCM_PROYECTO + "/installations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": FCM_CLAVE_WEB },
+      body: JSON.stringify({ fid: fid, appId: FCM_APP, authVersion: "FIS_v2", sdkVersion: "w:0.6.4" })
+    }).then(function (r){ return r.json(); }).then(function (j){
+      if (!j || !j.authToken || !j.authToken.token) throw new Error("sin permiso de instalación");
+      return j.authToken.token;
+    });
+  }
+
+  function pintarAvisos(){
+    var b = $("btnAvisos"), t = $("txtAvisos"), pie = $("pieAvisos");
+    if (!b) return;
+    if (!avisosSePuede()){
+      b.hidden = true; pie.textContent = ""; return;
+    }
+    b.hidden = false;
+    var guardado = leer(K_AVISOS, "");
+    if (Notification.permission === "denied"){
+      b.removeAttribute("data-on");
+      t.textContent = "Avisos bloqueados";
+      pie.textContent = "El celular tiene los avisos bloqueados para esta app. Se prenden "
+                      + "en los ajustes del navegador, en Notificaciones.";
+      return;
+    }
+    if (guardado && Notification.permission === "granted"){
+      b.setAttribute("data-on", "si");
+      t.textContent = "Avisos prendidos";
+      pie.textContent = "Te va a llegar cuando se cargue un problema o cuando el choque "
+                      + "quede abajo de 5 kV.";
+      return;
+    }
+    b.removeAttribute("data-on");
+    t.textContent = "Avisarme al celular";
+    pie.textContent = "Para enterarte apenas se carga un problema, sin tener la app abierta.";
+  }
+
+  function prenderAvisos(){
+    if (!avisosSePuede()) return;
+    if (!autor){ aviso("Primero poné tu nombre", true); return; }
+    $("txtAvisos").textContent = "Prendiendo...";
+    Notification.requestPermission().then(function (permiso){
+      if (permiso !== "granted"){ pintarAvisos(); return; }
+      return navigator.serviceWorker.ready.then(function (reg){
+        return reg.pushManager.getSubscription().then(function (vieja){
+          if (vieja) return vieja;
+          return reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: claveEnBytes(FCM_CLAVE_AVISOS)
+          });
+        });
+      }).then(function (sub){
+        var datos = {
+          web: {
+            endpoint: sub.endpoint,
+            p256dh: enBase64(sub.getKey("p256dh")),
+            auth: enBase64(sub.getKey("auth"))
+          }
+        };
+        return permisoInstalacion().then(function (permiso){
+          return fetch("https://fcmregistrations.googleapis.com/v1/projects/"
+                       + FCM_PROYECTO + "/registrations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json",
+                       "x-goog-api-key": FCM_CLAVE_WEB,
+                       "x-goog-firebase-installations-auth": "FIS_v2 " + permiso },
+            body: JSON.stringify(datos)
+          }).then(function (r){ return r.json(); });
+        });
+      }).then(function (j){
+        if (!j || !j.token) throw new Error("sin token");
+        guardar(K_AVISOS, j.token);
+        return mandar({ accion: "registrarAviso", token: j.token, nombre: autor });
+      }).then(function (){
+        pintarAvisos();
+        aviso("Listo, te van a llegar los avisos");
+      });
+    }).catch(function (err){
+      pintarAvisos();
+      aviso("No se pudieron prender los avisos", true);
+      if (window.console) console.log("avisos:", err && err.message);
+    });
+  }
 
   var POTREROS = ["A06","A07","A13","A13A","A13B","A13C","A15","A15A","A15B","A15C","A17","A18","A18A","A18B","A18C","A20A","A20B","A20C",
     "PIQUETE CABALLO","RETIRO","A21","A22","A23","A24","A25","A28","A30","A31","A32","A33","A35","A36","A37",
@@ -1842,7 +1986,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
 
   function pintarLimpieza(){
     $("limpFalta").hidden   = (verLimp !== "FALTA");
-    $("limpCargar").hidden  = (verLimp !== "CARGAR");
+    if (verLimp !== "FALTA") $("limpCargar").hidden = true;
     $("limpHoy").hidden     = (verLimp !== "HOY");
     $("limpPotrero").hidden = (verLimp !== "POTRERO");
     if (verLimp === "FALTA") pintarFalta();
@@ -3088,6 +3232,14 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     if (b) irA(b.getAttribute("data-pant"));
   });
 
+  $("btnAvisos").addEventListener("click", function(){
+    if ($("btnAvisos").getAttribute("data-on") === "si"){
+      aviso("Los avisos ya están prendidos en este celular");
+      return;
+    }
+    prenderAvisos();
+  });
+
   $("btnMenu").addEventListener("click", function(){
     if ($("menuLateral").classList.contains("abierto")) cerrarMenu(); else abrirMenu();
   });
@@ -3246,6 +3398,15 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   });
 
   // ---------- guardar un trabajo hecho ----------
+  $("btnFueraLista").addEventListener("click", function(){
+    var caja = $("limpCargar");
+    caja.hidden = !caja.hidden;
+    $("btnFueraLista").textContent = caja.hidden
+      ? "Limpié algo que no estaba en la lista"
+      : "Dejar de cargar";
+    if (!caja.hidden) caja.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+
   $("formLimpieza").addEventListener("submit", function(ev){
     ev.preventDefault();
     var pot = potOficial($("potreroL").value);
@@ -3289,6 +3450,8 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
 
     guardar(K_CACHE, datos);
     limpiarFormL(); pintarLimpieza(); pintarCuentas();
+    $("limpCargar").hidden = true;
+    $("btnFueraLista").textContent = "Limpié algo que no estaba en la lista";
     aviso(marcada
       ? ((planta ? "Plantas cambiadas en " : "Pileta limpiada en ") + pot + ": sale de la lista")
       : ((planta ? "Cambio de plantas guardado: " : "Limpieza guardada: ") + pot));
@@ -3988,6 +4151,8 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
 
   $("btnCopiarInf").addEventListener("click", function(){ copiar(textoInforme(), "Informe copiado"); });
   $("btnImprimir").addEventListener("click", function(){ window.print(); });
+
+  pintarAvisos();
 
   window.addEventListener("online", function(){ sincronizar(); });
   window.addEventListener("offline", function(){ marcarEstado(false,"Sin conexión"); });

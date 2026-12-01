@@ -1,7 +1,7 @@
 /* Hace que la app abra sin señal.
    La página se busca primero en internet (para que siempre tengas la última versión)
    y, si no hay señal, se usa la copia guardada. El resto va directo de la copia. */
-var CACHE = "ypoti-v2";
+var CACHE = "ypoti-v3";
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
@@ -19,6 +19,39 @@ self.addEventListener("activate", function (e) {
         return Promise.all(ks.map(function (k) { return k === CACHE ? null : caches.delete(k); }));
       })
       .then(function () { return self.clients.claim(); })
+  );
+});
+
+/* Los avisos al celular. Llegan aunque la app esté cerrada. */
+self.addEventListener("push", function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = {}; }
+  var c = d.data || d.notification || d;
+  var titulo = c.titulo || c.title || "Mantenimiento Ypoti";
+  var texto = c.texto || c.body || "";
+  e.waitUntil(self.registration.showNotification(titulo, {
+    body: texto,
+    icon: "./icono-192.png",
+    badge: "./icono-192.png",
+    tag: c.tag || "ypoti",
+    renotify: true,
+    data: { pantalla: c.pantalla || "" }
+  }));
+});
+
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var destino = "./?ir=" + encodeURIComponent((e.notification.data || {}).pantalla || "");
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (vs) {
+      for (var i = 0; i < vs.length; i++) {
+        if (vs[i].url.indexOf(self.registration.scope) === 0 && "focus" in vs[i]) {
+          if (vs[i].navigate) { try { vs[i].navigate(destino); } catch (err) {} }
+          return vs[i].focus();
+        }
+      }
+      return self.clients.openWindow(destino);
+    })
   );
 });
 
