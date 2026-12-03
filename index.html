@@ -893,6 +893,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     <div class="acciones">
       <button class="chico" type="button" id="btnCopiarInf">Copiar para WhatsApp</button>
       <button class="chico" type="button" id="btnImprimir">Imprimir o guardar PDF</button>
+      <button class="chico" type="button" id="btnExcel">Bajar para Excel</button>
     </div>
   </section>
 
@@ -3520,6 +3521,48 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     if (!$("pantallaAceramiento").hidden) dibujarAcer();
   });
   pintarAcer();
+
+  // ---------- bajar el informe para Excel o Power BI ----------
+  function aExcel(nombre, filas){
+    if (!filas || !filas.length){ aviso("No hay nada cargado en ese período", true); return; }
+    var cols = Object.keys(filas[0]);
+    var lineas = [cols.join(";")];
+    for (var i=0;i<filas.length;i++){
+      var f = filas[i], fila = [];
+      for (var j=0;j<cols.length;j++){
+        var v = f[cols[j]];
+        v = (v === null || v === undefined) ? "" : String(v);
+        // los decimales con coma, como los espera Excel en español
+        if (/^-?\d+\.\d+$/.test(v)) v = v.replace(".", ",");
+        if (/[";\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+        fila.push(v);
+      }
+      lineas.push(fila.join(";"));
+    }
+    var txt = "\ufeff" + lineas.join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type:"text/csv;charset=utf-8" }));
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+    aviso("Bajando " + filas.length + " filas");
+  }
+
+  $("btnExcel").addEventListener("click", function(){
+    var r = rango(), filas, nombre;
+    if (queInforme === "CHOQUE"){
+      filas = choqueVivas().filter(function(f){ var x = corta2(f.FECHA); return x >= r.desde && x <= r.hasta; });
+      nombre = "ypoti-choque";
+    } else if (queInforme === "LIMPIEZA"){
+      filas = trabajosDelPeriodo();
+      nombre = "ypoti-limpieza";
+    } else {
+      filas = delPeriodo();
+      nombre = "ypoti-agua";
+    }
+    aExcel(nombre + "-del-" + r.desde + "-al-" + r.hasta + ".csv", filas);
+  });
 
   // ---------- eventos ----------
   document.querySelector("nav.lateral").addEventListener("click", function(ev){
