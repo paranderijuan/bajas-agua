@@ -861,6 +861,9 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     <h2 class="sec">Tramos cargados</h2>
     <ul class="lista" id="listaAcer"></ul>
     <div class="vacio" id="vacioAcer" hidden>Todavía no se midió ningún tramo.</div>
+    <div class="acciones">
+      <button class="chico" type="button" id="btnExcelAcer">Bajar para Excel</button>
+    </div>
   </section>
 
   <!-- ============ INFORME ============ -->
@@ -3512,6 +3515,11 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", String(bs[i] === b));
   });
   $("formAcer").addEventListener("submit", function(ev){ ev.preventDefault(); guardarAcer(); });
+  $("btnExcelAcer").addEventListener("click", function(){
+    var vivos = [];
+    for (var i=0;i<acerDatos.length;i++) if (String(acerDatos[i].ESTADO) !== "BORRADO") vivos.push(acerDatos[i]);
+    aExcel("ypoti-aceramiento-" + hoyISO() + ".csv", vivos);
+  });
   $("listaAcer").addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest("button[data-acer]") : null;
     if (!b) return;
