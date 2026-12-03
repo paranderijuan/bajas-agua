@@ -141,6 +141,14 @@ button.chico.apagado{opacity:.45;pointer-events:none}
 .lienzo-mapa{width:100%;height:min(58vh,440px);border-radius:12px;margin-top:12px;display:block;
   background:#E7ECE1;border:1px solid var(--line)}
 .pie-mapa{margin:8px 0 0;font-size:13px;color:var(--fg-soft);min-height:19px}
+.acer-botones{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.item .nom-acer{font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.15;word-break:break-word;min-width:0}
+.resumen-acer{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.resumen-acer span{flex:1 1 30%;background:var(--surface);border:1px solid var(--line);
+  border-left:5px solid var(--c);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--fg-soft)}
+.resumen-acer b{display:block;font-family:var(--font-display);font-size:20px;color:var(--fg);line-height:1.1}
+.acer-botones .chico{flex:1 1 30%}
+#mapaAcer{touch-action:manipulation}
 #mapaInforme{height:min(62vh,480px);width:100%;border-radius:10px;margin-top:12px;background:var(--surface-2)}
 
 ul.lista{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -619,14 +627,14 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
           <input type="number" id="kvC" step="0.1" min="0" max="25" inputmode="decimal" placeholder="Ej: 5.3" required>
         </div>
         <div class="campo">
-          <label for="ampC">Amperios (solo si el aparato los marca)</label>
+          <label for="ampC">Amperios (solo si el aparejo los marca)</label>
           <input type="number" id="ampC" step="0.1" min="0" inputmode="decimal" placeholder="Ej: 0">
         </div>
         <div class="campo" style="margin:0">
           <label>Foto del medidor</label>
           <div class="foto-caja">
             <img class="miniatura" id="miniMedidor" alt="" hidden>
-            <div class="txt" id="fotoTxtMed">Sacale la foto a la pantalla del aparato y el número se carga solo</div>
+            <div class="txt" id="fotoTxtMed">Sacale la foto a la pantalla del aparejo y el número se carga solo</div>
           </div>
           <div class="botones-foto">
             <button type="button" class="chico" id="btnCamaraMed">Cámara</button>
@@ -703,7 +711,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
             <button type="button" class="tipo" data-pz="PLACA SOLAR" style="--c:var(--s2)" aria-pressed="false">Placa solar<em>se cambió o se limpió</em></button>
             <button type="button" class="tipo" data-pz="AISLADORES" style="--c:var(--s3)" aria-pressed="false">Aisladores<em>rotos o quemados</em></button>
             <button type="button" class="tipo" data-pz="ALAMBRE" style="--c:var(--s1)" aria-pressed="false">Alambre<em>cortado o empalmado</em></button>
-            <button type="button" class="tipo" data-pz="ENERGIZADOR" style="--c:var(--s4)" aria-pressed="false">Energizador<em>el aparato del choque</em></button>
+            <button type="button" class="tipo" data-pz="ENERGIZADOR" style="--c:var(--s4)" aria-pressed="false">Aparejo<em>el aparato del choque</em></button>
             <button type="button" class="tipo" data-pz="PUESTA A TIERRA" style="--c:var(--ok)" aria-pressed="false">Puesta a tierra<em>jabalinas y conexión</em></button>
             <button type="button" class="tipo" data-pz="OTRO" style="--c:var(--line)" aria-pressed="false">Otro<em>contalo abajo</em></button>
           </div>
@@ -761,7 +769,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     <!-- ---- el kit de cada aparato: placa, aparato, batería y controlador ---- -->
     <div id="choqueKit" hidden>
       <div class="card" style="margin-top:12px">
-        <h2 class="sec" style="margin:0">Kit de cada aparato</h2>
+        <h2 class="sec" style="margin:0">Kit de cada aparejo</h2>
         <div id="resumenKit" class="nota" style="margin-top:6px"></div>
       </div>
       <div id="listaKit"></div>
@@ -782,7 +790,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
           <input type="number" id="placaK" step="5" min="0" inputmode="numeric" placeholder="Ej: 150">
         </div>
         <div class="campo">
-          <label for="aparatoK">Aparato (joules)</label>
+          <label for="aparatoK">Aparejo (joules)</label>
           <input type="number" id="aparatoK" step="1000" min="0" inputmode="numeric" placeholder="Ej: 18000">
         </div>
         <div class="campo">
@@ -802,6 +810,57 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
         <button class="chico" type="button" id="cancelKit" style="margin-top:10px">Cancelar</button>
       </form>
     </div>
+  </section>
+
+  <!-- ============ ACERAMIENTO ============ -->
+  <section id="pantallaAceramiento" hidden>
+    <div class="card" style="margin-top:14px">
+      <h2 class="sec" style="margin:0">Mapa del aceramiento</h2>
+      <canvas class="lienzo-mapa" id="mapaAcer"></canvas>
+      <p class="pie-mapa" id="pieAcer">Tocá «Medir un tramo» y marcá el punto A y el punto B.</p>
+      <div class="acer-botones" id="acerBotones">
+        <button type="button" class="grande" id="btnMedirAcer">Medir un tramo</button>
+      </div>
+      <div class="acer-botones" id="acerMidiendo" hidden>
+        <button type="button" class="chico" id="btnSacarPunto">Borrar punto</button>
+        <button type="button" class="chico" id="btnListoAcer">Listo</button>
+        <button type="button" class="chico" id="btnCancelAcer">Cancelar</button>
+      </div>
+      <div class="leyenda" style="margin-top:12px">
+        <span style="--c:var(--malo)"><i></i>falta</span>
+        <span style="--c:var(--alerta)"><i></i>en curso</span>
+        <span style="--c:var(--ok)"><i></i>hecho</span>
+      </div>
+    </div>
+
+    <form class="card" id="formAcer" autocomplete="off" hidden>
+      <h2 class="sec" style="margin:0 0 6px">Guardar el tramo</h2>
+      <div class="nota" id="kmAcer" style="margin-bottom:10px"></div>
+      <div class="campo">
+        <label for="nombreAcer">¿Qué es?</label>
+        <input type="text" id="nombreAcer" placeholder="Ej: aceramiento A15 hasta el tajamar" required>
+      </div>
+      <div class="campo" style="margin:0">
+        <label>¿Con qué se hace?</label>
+        <div class="periodos" id="conAcer">
+          <button type="button" data-con="DESMALEZADORA" aria-pressed="true">Desmalezadora</button>
+          <button type="button" data-con="MOCHILA" aria-pressed="false">Mochila</button>
+          <button type="button" data-con="TRACTOR" aria-pressed="false">Tractor</button>
+        </div>
+      </div>
+      <button class="grande" type="submit" style="margin-top:14px">Guardar</button>
+      <button class="chico" type="button" id="cancelFormAcer" style="margin-top:10px">Cancelar</button>
+    </form>
+
+    <div class="resumen-acer">
+      <span style="--c:var(--malo)"><b id="kmFalta">0</b>km que faltan</span>
+      <span style="--c:var(--alerta)"><b id="kmCurso">0</b>km en curso</span>
+      <span style="--c:var(--ok)"><b id="kmHecho">0</b>km hechos</span>
+    </div>
+
+    <h2 class="sec">Tramos cargados</h2>
+    <ul class="lista" id="listaAcer"></ul>
+    <div class="vacio" id="vacioAcer" hidden>Todavía no se midió ningún tramo.</div>
   </section>
 
   <!-- ============ INFORME ============ -->
@@ -869,6 +928,10 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     <button type="button" data-pant="Choque" aria-selected="false" id="itemChoque" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5.5 13.5h5l-1 8 8-11h-5l.5-8Z"/></svg>
       Choque eléctrico <span class="cuenta" id="cuentaChoque" hidden>0</span>
+    </button>
+    <button type="button" data-pant="Aceramiento" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 17.5 18.5 6.5"/><circle cx="5.5" cy="17.5" r="2.3"/><circle cx="18.5" cy="6.5" r="2.3"/></svg>
+      Aceramiento <span class="cuenta" id="cuentaAcer" hidden>0</span>
     </button>
     <button type="button" data-pant="Informe" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-7M12 20V5M17 20v-10"/></svg>
@@ -1159,6 +1222,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
         if (j.filas){
           // las respuestas del choque traen las filas del choque, no las del agua
           if (payload && payload.hoja === "CHOQUE"){ datosChoque = j.filas || []; guardar(K_CHOQUE, datosChoque); }
+          else if (payload && payload.hoja === "ACERAMIENTO"){ acerDatos = j.filas || []; guardar(K_ACER, acerDatos); }
           else { datos = normalizar(j.filas); guardar(K_CACHE, datos); }
         }
         return j;
@@ -1296,9 +1360,9 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   }
 
   // ---------- navegación ----------
-  var TITULOS = { Cargar:"Cargar un problema", Pendientes:"Pendientes", Limpieza:"Limpieza", Choque:"Choque eléctrico", Informe:"Informe" };
+  var TITULOS = { Cargar:"Cargar un problema", Pendientes:"Pendientes", Limpieza:"Limpieza", Choque:"Choque eléctrico", Aceramiento:"Aceramiento", Informe:"Informe" };
   function irA(nombre){
-    ["Cargar","Pendientes","Limpieza","Choque","Informe"].forEach(function(n){ $("pantalla"+n).hidden = (n!==nombre); });
+    ["Cargar","Pendientes","Limpieza","Choque","Aceramiento","Informe"].forEach(function(n){ $("pantalla"+n).hidden = (n!==nombre); });
     $("tituloPant").textContent = TITULOS[nombre] || nombre;
     var bs = document.querySelectorAll("nav.lateral button[data-pant]");
     for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-selected", String(bs[i].getAttribute("data-pant")===nombre));
@@ -1312,6 +1376,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       $("fechaCA").value = $("fechaCA").value || hoyISO();
       pintarChoque(); traerChoque();
     }
+    if (nombre==="Aceramiento"){ pintarAcer(); traerAcer(); }
     if (nombre==="Informe") pintarInforme();
   }
 
@@ -2081,9 +2146,9 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       .sort(function(a,b){ return String(b.FECHA).localeCompare(String(a.FECHA)); });
   }
 
-  // ---------- el kit de cada aparato ----------
+  // ---------- el kit de cada aparejo ----------
   // Cada puesto tiene cuatro piezas y tienen que hacer juego: si la placa queda chica
-  // para el aparato, o la batería no aguanta, el cerco baja aunque esté todo "andando".
+  // para el aparejo, o la batería no aguanta, el cerco baja aunque esté todo "andando".
   // Esto arranca con el cuadro que ya tenía Juan y se va actualizando cuando se cambia algo.
   var KIT_BASE = [
     { u:"A15",          placa:150, aparato:12000, bateria:105, control:10, obs:"Batería estacionaria, le llegó la hora después de un año" },
@@ -2133,7 +2198,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   function revisarKit(k){
     var r = { placa:"ok", aparato:"ok", bateria:"ok", control:"ok", notas:[] };
     if (!k.aparato){
-      r.aparato = "falta"; r.notas.push(["falta", "Falta cargar qué aparato tiene"]);
+      r.aparato = "falta"; r.notas.push(["falta", "Falta cargar qué aparejo tiene"]);
     }
     if (!k.placa){
       r.placa = "falta";
@@ -2142,7 +2207,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       var need = placaQueNecesita(k.aparato);
       if (k.placa < need){
         r.placa = "mal";
-        r.notas.push(["mal", "La placa de " + k.placa + " W queda chica: un aparato de "
+        r.notas.push(["mal", "La placa de " + k.placa + " W queda chica: un aparejo de "
           + miles(k.aparato) + " J pide " + need + " W"]);
       }
     }
@@ -2197,7 +2262,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     }
     $("listaKit").innerHTML =
         '<table class="cuadro"><thead><tr><th>Ubicación</th><th>Placa W</th>'
-      + '<th>Aparato J</th><th>Bat. Ah</th><th>Contr. A</th></tr></thead>'
+      + '<th>Aparejo J</th><th>Bat. Ah</th><th>Contr. A</th></tr></thead>'
       + '<tbody>' + filas + '</tbody></table>';
     var res = kits.length - mal - avisos;
     $("resumenKit").textContent = res + " de " + kits.length + " hacen juego"
@@ -2296,7 +2361,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     if (paraArreglar){
       lista = lista.filter(function(x){
         var v = parseFloat(x.KV);
-        return !isNaN(v) && v < KV_BIEN;
+        return !isNaN(v) && v < KV_REGULAR;
       });
     }
     $("tituloPot").textContent = paraArreglar
@@ -2321,7 +2386,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     $("vacioChoquePot").textContent = !paraArreglar
       ? "Todavía no hay mediciones cargadas."
       : (ms.length
-           ? "Ningún potrero quedó abajo de 5,5 kV en la última medición."
+           ? "Ningún potrero quedó abajo de 5 kV en la última medición."
            : "La lista cuenta desde el " + corta(DESDE_ARREGLAR) + ". Todavía no se midió nada.");
   }
 
@@ -2374,7 +2439,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
     var h = '<div class="card" style="margin-top:14px"><h2 class="sec" style="margin:0">Mapa del choque</h2>'
           +   '<div class="periodos" id="vistaMapaChoque">'
           +     '<button type="button" data-vm="VOLTAJE" aria-pressed="true">Por voltaje</button>'
-          +     '<button type="button" data-vm="CIRCUITO" aria-pressed="false">Por aparato</button>'
+          +     '<button type="button" data-vm="CIRCUITO" aria-pressed="false">Por aparejo</button>'
           +   '</div>'
           +   '<canvas class="lienzo-mapa" id="mapaChoque"></canvas>'
           +   '<p class="pie-mapa" id="pieChoque">Tocá un potrero para ver su dato.</p>'
@@ -2387,7 +2452,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
           +   '<p class="mapa-nota" id="notaMapaChoque" style="padding:8px 0 0;margin:0">Es el cercado eléctrico de la estancia: '
           +     String(Math.round(kmTot)) + ' km. Cada tramo va del color del voltaje del potrero que cierra.</p>'
           +   '<div id="kmPorAparato" hidden>'
-          +     '<h2 class="sec">Kilómetros por aparato</h2>'
+          +     '<h2 class="sec">Kilómetros por aparejo</h2>'
           +     '<div class="rank">' + kmFilas + '</div>'
           +   '</div>'
           +   '</div>'
@@ -2511,7 +2576,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       leyenda.innerHTML = ley;
       nota.textContent = circuitoElegido
         ? ("Se está mirando solo el " + nombreCircuito(circuitoElegido) + ". Tocalo de nuevo en la lista para ver todos.")
-        : "Cada color es un aparato. Tocá uno en la lista de abajo para verlo solo.";
+        : "Cada color es un aparejo. Tocá uno en la lista de abajo para verlo solo.";
       kms.hidden = false;
     } else {
       leyenda.innerHTML = '<span style="--c:var(--ok)"><i></i>5,5 o más</span>'
@@ -2619,22 +2684,22 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   // "Cercado de Pastura - Eléctrico" del QGIS). Son 89 km de alambrado.
   // p = los potreros que toca cada tramo, para saber de qué color pintarlo.
   // El cercado eléctrico de Ypoti, sacado del mapeado de la estancia: 134 km de
-  // alambrado repartidos en ocho circuitos, uno por aparato. c = el color del
+  // alambrado repartidos en ocho circuitos, uno por aparejo. c = el color del
   // circuito en el mapeado; p = los potreros que toca cada tramo.
   var CERCO_ELECTRICO = [{"c":"rojo","p":["C03B","C02A"],"g":[-5674500,-2333464,598,-231,42,-75,-30,-19]},{"c":"rojo","p":["C03A","C03B"],"g":[-5673900,-2333799,-39,-57,-544,-266,-59,-58]},{"c":"rojo","p":["C02A","C03B"],"g":[-5674551,-2333455,-19,338]},{"c":"rojo","p":["C02A","C03B"],"g":[-5674551,-2333455,-30,-29,-2,-320]},{"c":"rojo","p":["C05A","C06A"],"g":[-5673468,-2337462,43,-75,208,-164]},{"c":"rojo","p":["C05B"],"g":[-5673468,-2336680,-505,-181]},{"c":"rojo","p":["C04A","C05B"],"g":[-5674189,-2336404,-42,27,32,377]},{"c":"rojo","p":["C02B","C02A"],"g":[-5673965,-2332472,-81,-21,-431,-273]},{"c":"rojo","p":["C03A"],"g":[-5674342,-2334826,-96,168,-24,112]},{"c":"rojo","p":["C03A"],"g":[-5674342,-2334826,371,225,59,86]},{"c":"rojo","p":["C03A","C04B"],"g":[-5674342,-2334826,34,-131]},{"c":"rojo","p":["C03A"],"g":[-5673912,-2334515,-133,16,-407,-37]},{"c":"rojo","p":[],"g":[-5673912,-2334515,60,49]},{"c":"rojo","p":["C02B"],"g":[-5674069,-2332390,-50,-39,-466,-95]},{"c":"rojo","p":["C04A","C05B"],"g":[-5674169,-2336404,491,350,49,86]},{"c":"rojo","p":["C02A","C02B"],"g":[-5674619,-2332816,-12,103,36,180]},{"c":"rojo","p":["C04B","C04A"],"g":[-5673640,-2335950,-42,65,-588,251]},{"c":"rojo","p":["C05B","C04A"],"g":[-5673983,-2336861,-182,335,-13,103]},{"c":"rojo","p":["C04B","C03A"],"g":[-5674308,-2334957,82,-7,371,-152,93,-74]},{"c":"rojo","p":["C04B","C03A"],"g":[-5674308,-2334957,-33,-302]},{"c":"rojo","p":["C03A","C03B"],"g":[-5673852,-2334466,-63,64,-627,203]},{"c":"rojo","p":["C03A","C03D"],"g":[-5673852,-2334466,61,1]},{"c":"rojo","p":["C02A"],"g":[-5674560,-2333107,550,31,30,29]},{"c":"rojo","p":["C02A","C03B"],"g":[-5674500,-2333445,533,295,38,85,-51,18]},{"c":"rojo","p":["C03A","C03B"],"g":[-5674583,-2333814,-11,-330,41,-37]},{"c":"rojo","p":["C05A","C05B"],"g":[-5673105,-2337294,-31,28,-552,34]},{"c":"rojo","p":["C05A","C06A","C05D"],"g":[-5673105,-2337294,93,-36,-9,-47,-186,-324]},{"c":"rojo","p":["C05A"],"g":[-5673105,-2337294,-80,-68,-283,-91]},{"c":"rojo","p":["C05B","C05A"],"g":[-5673740,-2337186,-115,101,-106,149,-12,65]},{"c":"rojo","p":["C03A","C03B"],"g":[-5674562,-2334200,-7,-150,97,-187]},{"c":"rojo","p":["C05A"],"g":[-5673698,-2337241,106,-139,114,-73]},{"c":"rojo","p":["C05B","C05A"],"g":[-5673730,-2337176,235,373,38,113]},{"c":"rojo","p":["C02A","C02B"],"g":[-5673980,-2333047,-53,55,-575,176]},{"c":"rojo","p":["C04B","C04A"],"g":[-5673751,-2335199,31,-37,-39,-67,-511,-322]},{"c":"rojo","p":["C02B"],"g":[-5674553,-2332212,-43,-303]},{"c":"rojo","p":["C04A","C04B"],"g":[-5674341,-2335268,-25,-199,33,-121,42,-37]},{"c":"rojo","p":["C02A","C02B"],"g":[-5674618,-2332826,48,-272]},{"c":"rojo","p":["C03B"],"g":[-5673900,-2333789,-153,15,-519,-40]},{"c":"rojo","p":["C04B","C04A"],"g":[-5674290,-2335644,-9,-47,100,-309]},{"c":"rojo","p":["C05B","C04A"],"g":[-5673418,-2336613,-52,36,-698,164]},{"c":"rojo","p":[],"g":[-5673418,-2336613,-40,-67]},{"c":"rojo","p":["C04B"],"g":[-5673761,-2335199,-142,-41,-428,-28]},{"c":"rojo","p":["C05A","C06A","C06B"],"g":[-5672336,-2338209,-713,332,-115,92,-42,74]},{"c":"rojo","p":["C04A"],"g":[-5673650,-2335959,-549,-41]},{"c":"rojo","p":["C06A","C06B"],"g":[-5672326,-2338218,7,-264]},{"c":"rojo","p":["C02B"],"g":[-5674081,-2332315,-452,113]},{"c":"naranja","p":["A50","A51"],"g":[-5670120,-2335184,-51,-20,-521,45]},{"c":"naranja","p":[],"g":[-5670226,-2336608,244,33]},{"c":"naranja","p":["A41","A42"],"g":[-5671711,-2336001,-680,-100]},{"c":"naranja","p":[],"g":[-5670701,-2335969,-62,8]},{"c":"naranja","p":["A46","A47"],"g":[-5669914,-2333729,34,265]},{"c":"naranja","p":["A54","A55"],"g":[-5670285,-2336289,49,-310]},{"c":"naranja","p":["A52","A53"],"g":[-5670306,-2335480,92,-7,269,-145,42,-74]},{"c":"naranja","p":["A52","A53"],"g":[-5670694,-2335856,375,65]},{"c":"naranja","p":["A43","A44"],"g":[-5671821,-2336832,264,43]},{"c":"naranja","p":["A43"],"g":[-5671831,-2336842,131,-336]},{"c":"naranja","p":["A48","A50"],"g":[-5670962,-2334986,10,396]},{"c":"naranja","p":["A45"],"g":[-5671324,-2337518,-417,-56]},{"c":"naranja","p":["A54","A55"],"g":[-5670235,-2336627,38,-310]},{"c":"naranja","p":["A43","A44","A41"],"g":[-5671700,-2336010,33,-470,42,-75]},{"c":"naranja","p":["A52","A53"],"g":[-5670681,-2335969,289,-134,102,11]},{"c":"naranja","p":[],"g":[-5669556,-2334926,81,11]},{"c":"naranja","p":["A50","A52"],"g":[-5670935,-2335221,14,-536]},{"c":"naranja","p":["A43","A44"],"g":[-5671517,-2336788,448,67,28,66,-563,101]},{"c":"naranja","p":["A46","A30","A33"],"g":[-5670280,-2333765,-37,253,-397,-37,-262,258]},{"c":"naranja","p":["A46","A47"],"g":[-5669903,-2333738,539,40]},{"c":"naranja","p":["A46"],"g":[-5670290,-2333775,-641,-52]},{"c":"naranja","p":["A56","A57"],"g":[-5670761,-2337185,1,-57,73,-73,471,-442,62,-17]},{"c":"naranja","p":["A47"],"g":[-5669329,-2333857,-35,159]},{"c":"naranja","p":["A49","A48"],"g":[-5669474,-2334152,-470,36]},{"c":"naranja","p":["A41","A42"],"g":[-5671680,-2335991,671,90]},{"c":"naranja","p":[],"g":[-5669877,-2337448,-255,-15]},{"c":"naranja","p":["A51"],"g":[-5669348,-2335054,16,133,41,19]},{"c":"naranja","p":["A46"],"g":[-5670279,-2333784,25,-207]},{"c":"naranja","p":["A43"],"g":[-5672198,-2336878,336,45]},{"c":"naranja","p":["A45"],"g":[-5671304,-2337518,377,46]},{"c":"naranja","p":["A52","A53"],"g":[-5670306,-2335489,7,-283]},{"c":"naranja","p":["C16B","A51"],"g":[-5669338,-2335063,254,25,30,29]},{"c":"naranja","p":["A50","A51"],"g":[-5669581,-2334748,-409,47,-102,-21]},{"c":"naranja","p":["A45"],"g":[-5671341,-2337245,17,-264]},{"c":"naranja","p":["A52","A53"],"g":[-5669912,-2335716,-387,-56]},{"c":"naranja","p":[],"g":[-5668302,-2334503,33,293]},{"c":"naranja","p":["A46","A47"],"g":[-5670269,-2333775,335,27]},{"c":"naranja","p":["A48","A49"],"g":[-5670056,-2334533,26,180]},{"c":"naranja","p":["A47"],"g":[-5669354,-2333679,476,133]},{"c":"naranja","p":["A50","A51"],"g":[-5670121,-2335165,5,198]},{"c":"naranja","p":["A54","A55"],"g":[-5669912,-2336893,-49,309]},{"c":"naranja","p":["A45"],"g":[-5671331,-2337236,397,28]},{"c":"naranja","p":["A54","A55","A56"],"g":[-5670842,-2336829,29,-320,41,-27]},{"c":"naranja","p":["C16A"],"g":[-5668201,-2333709,-58,-482]},{"c":"naranja","p":[],"g":[-5669367,-2334338,-92,-12]},{"c":"naranja","p":["A43"],"g":[-5671862,-2336824,-100,281]},{"c":"naranja","p":["A52","A54","A55"],"g":[-5670859,-2336585,-26,602]},{"c":"naranja","p":["C16B","C16A"],"g":[-5668219,-2334567,-583,-333]},{"c":"naranja","p":["A48","A49"],"g":[-5670056,-2334542,-19,-19,-603,33]},{"c":"naranja","p":["A52","A53"],"g":[-5670308,-2335800,18,-282]},{"c":"naranja","p":[],"g":[-5670671,-2334424,-2,85]},{"c":"naranja","p":["A48","A49"],"g":[-5670671,-2334424,631,80]},{"c":"naranja","p":["A41","A42"],"g":[-5671691,-2335982,-28,310]},{"c":"naranja","p":["A50","A51"],"g":[-5669566,-2334917,-23,75,-497,-87]},{"c":"naranja","p":["A45"],"g":[-5671295,-2337856,-19,329]},{"c":"naranja","p":["A56","A57"],"g":[-5670144,-2337765,2,292]},{"c":"naranja","p":["A50","A51"],"g":[-5670687,-2334980,585,258]},{"c":"naranja","p":["C16B"],"g":[-5668950,-2335092,41,-8,304,-285]},{"c":"naranja","p":["A52","A53"],"g":[-5670316,-2335480,-71,-21,-401,-272]},{"c":"naranja","p":["A54","A55"],"g":[-5669697,-2336540,-254,-24]},{"c":"naranja","p":["A56","A57"],"g":[-5669806,-2337842,-51,385]},{"c":"naranja","p":["A13","A13A"],"g":[-5669850,-2331100,-30,-38,-111,-22]},{"c":"naranja","p":["A52","A53"],"g":[-5670280,-2336082,60,20,270,232,39,39,9,75]},{"c":"naranja","p":["A50","A51"],"g":[-5669566,-2334927,-473,-236,-71,-11]},{"c":"naranja","p":["A56","A57"],"g":[-5669602,-2337442,-245,-5]},{"c":"naranja","p":["A54","A55"],"g":[-5670021,-2336255,49,-301]},{"c":"naranja","p":["A48","A49"],"g":[-5670004,-2334155,-669,-184]},{"c":"naranja","p":["A56","A57"],"g":[-5670762,-2337176,580,60,40,-338]},{"c":"naranja","p":["A50","A51"],"g":[-5670686,-2334989,11,-57,82,2,467,86]},{"c":"naranja","p":["A48","A49"],"g":[-5670000,-2334315,6,151]},{"c":"naranja","p":["A47"],"g":[-5669364,-2333679,-39,310]},{"c":"naranja","p":[],"g":[-5670246,-2336618,-488,-58,-40,-29]},{"c":"naranja","p":["A48","A49"],"g":[-5669469,-2334341,-13,85,-508,-68]},{"c":"naranja","p":["C16A"],"g":[-5668085,-2334215,-164,15]},{"c":"naranja","p":["A50","A51"],"g":[-5670091,-2334731,-6,-189]},{"c":"naranja","p":["A44","A43"],"g":[-5671015,-2336833,-361,-262]},{"c":"naranja","p":["A56","A57"],"g":[-5669897,-2337081,30,-357]},{"c":"naranja","p":["A43","A44"],"g":[-5671396,-2337096,-120,299]},{"c":"naranja","p":[],"g":[-5670697,-2334980,-71,-11]},{"c":"naranja","p":["C16A","C16B"],"g":[-5668996,-2334886,40,20,106,266,346,404,224,-5]},{"c":"naranja","p":["A45","A44","A43"],"g":[-5671386,-2337105,44,-131]},{"c":"naranja","p":["C16B"],"g":[-5668809,-2335023,418,10]},{"c":"naranja","p":["A46","A47","A49"],"g":[-5669923,-2333757,-32,-350]},{"c":"naranja","p":["A43","A44"],"g":[-5671614,-2336564,67,-215]},{"c":"naranja","p":["A48","A49"],"g":[-5669479,-2334350,-566,-192]},{"c":"naranja","p":[],"g":[-5670673,-2334339,-61,8]},{"c":"marron","p":["A28"],"g":[-5668708,-2332666,-325,-45]},{"c":"marron","p":["A30","A33","A28"],"g":[-5669388,-2332785,325,55]},{"c":"marron","p":[],"g":[-5669491,-2331968,-61,-11]},{"c":"marron","p":[],"g":[-5669728,-2331493,22,-65]},{"c":"marron","p":[],"g":[-5669328,-2332350,102,21]},{"c":"marron","p":[],"g":[-5669420,-2331947,72,-18,160,-260,33,-93,-61,-11]},{"c":"marron","p":[],"g":[-5669611,-2331650,-12,56]},{"c":"marron","p":["A32"],"g":[-5669409,-2332371,71,21]},{"c":"marron","p":[],"g":[-5669706,-2331558,-8,-57]},{"c":"marron","p":["A28","A32","A30"],"g":[-5669043,-2332711,-27,254,-31,18,-274,-44,-44,102]},{"c":"marron","p":["A28"],"g":[-5669026,-2332974,-26,234]},{"c":"marron","p":[],"g":[-5669561,-2331640,-21,56]},{"c":"amarillo","p":["A17","A06"],"g":[-5672397,-2330789,71,-376]},{"c":"amarillo","p":["A07","A06"],"g":[-5672418,-2330781,-305,-44]},{"c":"amarillo","p":["A07"],"g":[-5673302,-2330913,528,96]},{"c":"amarillo","p":["A07","C01D"],"g":[-5672733,-2330835,-18,-66,-390,-319,-48,-86]},{"c":"amarillo","p":["A06","A07","A17"],"g":[-5673179,-2331315,853,150]},{"c":"amarillo","p":["A17","A06","A15"],"g":[-5672072,-2331150,-254,-15]},{"c":"amarillo","p":["A18","A18A","A18B"],"g":[-5672072,-2331150,884,143]},{"c":"amarillo","p":["A15","A15A","A15B"],"g":[-5672072,-2331150,46,-177,-26,-189,22,-47,781,149]},{"c":"amarillo","p":["C01D","C02C"],"g":[-5673810,-2331734,42,-56,433,-188]},{"c":"amarillo","p":["C01A"],"g":[-5674035,-2331720,-530,-12]},{"c":"amarillo","p":["C01A","C02B"],"g":[-5674545,-2332099,462,274,58,95]},{"c":"amarillo","p":["A15","A15A","A15B"],"g":[-5671219,-2330613,-1169,-157]},{"c":"amarillo","p":["A06"],"g":[-5672408,-2330771,-82,394]},{"c":"amarillo","p":["A07"],"g":[-5672764,-2330807,-53,65,-309,125]},{"c":"amarillo","p":["C01B"],"g":[-5674555,-2330941,529,59]},{"c":"amarillo","p":["C01C"],"g":[-5673833,-2330859,19,57,388,366]},{"c":"amarillo","p":["C01D","C01C"],"g":[-5673833,-2330859,-19,-48,42,-55,403,-217,22,-66,-438,-405,2,-75]},{"c":"amarillo","p":["A07","C01C"],"g":[-5673833,-2330859,92,-7,415,94]},{"c":"amarillo","p":["C01B"],"g":[-5674453,-2330553,394,-245,43,-74]},{"c":"amarillo","p":["C01A","C01B"],"g":[-5674025,-2331711,-53,74,-444,198,-31,37,59,76,410,320,68,115]},{"c":"amarillo","p":["C01D","A07"],"g":[-5673811,-2331725,346,55,266,354]},{"c":"verde","p":["A32"],"g":[-5671081,-2332389,1078,137]},{"c":"verde","p":["A31"],"g":[-5670500,-2331990,-61,403]},{"c":"verde","p":["A31"],"g":[-5670551,-2331577,71,-17,457,-310]},{"c":"verde","p":["A32","A31"],"g":[-5671091,-2332380,-19,320,478,462,60,20]},{"c":"verde","p":["A32","A30","A33"],"g":[-5669486,-2332533,-82,8,-426,-85,-15,-189,-41,-29,-1006,-126,-35,555]},{"c":"verde","p":["A30","A33"],"g":[-5669486,-2332533,-38,-95,-365,-479,-112,-31]},{"c":"celeste","p":["C05C","C05D"],"g":[-5673143,-2336607,32,-47,330,-143]},{"c":"celeste","p":["C05D","C06B"],"g":[-5672396,-2337476,-34,103,-147,185]},{"c":"celeste","p":[],"g":[-5672766,-2336976,-139,-172,-28,-76,21,-37]},{"c":"celeste","p":["C02C","C01D"],"g":[-5673195,-2332276,-36,234,-41,9,-403,-216,-39,-67]},{"c":"celeste","p":["C04C","C04D"],"g":[-5673008,-2335540,-394,236,-73,93]},{"c":"celeste","p":["C04C","C04D"],"g":[-5673008,-2335540,30,29,16,179,-86,177]},{"c":"celeste","p":["C02C","C02D"],"g":[-5673131,-2332755,-112,-3]},{"c":"celeste","p":["C05C"],"g":[-5672717,-2336532,-397,-37,-29,-29]},{"c":"celeste","p":["C04C","C03D"],"g":[-5673066,-2334854,-402,-244,-49,-77]},{"c":"celeste","p":["C02D"],"g":[-5673154,-2333038,4,-170]},{"c":"celeste","p":["C05C","C04D"],"g":[-5673236,-2336553,39,67,301,167,40,48]},{"c":"celeste","p":["C03D","C03C"],"g":[-5673118,-2334045,-431,-311,-49,-48,-9,-66]},{"c":"celeste","p":["C04D"],"g":[-5673375,-2335934,30,29,417,56]},{"c":"celeste","p":["C03C"],"g":[-5673656,-2333765,30,29,499,30]},{"c":"celeste","p":["C04D","C04C"],"g":[-5672928,-2335849,-68,262]},{"c":"celeste","p":["C04D","C05C"],"g":[-5672928,-2335849,70,-366]},{"c":"celeste","p":[],"g":[-5673236,-2336572,82,-26]},{"c":"celeste","p":["C02C"],"g":[-5673713,-2332326,112,-16,396,56]},{"c":"celeste","p":[],"g":[-5673297,-2333428,-351,-224,-49,-95,31,-18]},{"c":"celeste","p":["C03D"],"g":[-5673098,-2334045,42,-18,44,-140,-14,-226]},{"c":"celeste","p":["C02D"],"g":[-5673165,-2333029,-438,-29]},{"c":"celeste","p":["C05D","C06B","C06A"],"g":[-5671626,-2338448,-662,334,124,323,-149,242,-83,64]},{"c":"celeste","p":["C04C","C04D"],"g":[-5673406,-2335916,89,124,300,205]},{"c":"celeste","p":["C04D","C04A"],"g":[-5673406,-2335916,-91,-21]},{"c":"celeste","p":["C03C"],"g":[-5673109,-2333998,-463,150,-83,73]},{"c":"celeste","p":[],"g":[-5673109,-2333998,-8,292]},{"c":"celeste","p":["C05B","C05C"],"g":[-5673307,-2336583,61,20]},{"c":"celeste","p":["C02C","C02D"],"g":[-5673253,-2332767,-342,-177]},{"c":"celeste","p":[],"g":[-5673600,-2333171,-82,8]},{"c":"celeste","p":["C03C"],"g":[-5673117,-2333697,4,255]},{"c":"celeste","p":["C05C"],"g":[-5672630,-2336728,-31,18,-46,178]},{"c":"celeste","p":["C02D","C03C"],"g":[-5673579,-2333170,298,-116]},{"c":"celeste","p":["C03D","C04C"],"g":[-5673026,-2334448,-3,-283,-29,-57]},{"c":"celeste","p":["C03D"],"g":[-5673597,-2334470,561,31]},{"c":"celeste","p":["C02D","C02C"],"g":[-5673121,-2332764,-34,-265]},{"c":"celeste","p":["C04C"],"g":[-5673465,-2335202,406,56]},{"c":"celeste","p":["C05D","C06B"],"g":[-5672902,-2337271,33,-55,371,-152,92,-8]},{"c":"celeste","p":["C02C","C02D"],"g":[-5673194,-2332286,73,-460]},{"c":"celeste","p":["C02C","C02D"],"g":[-5673254,-2332749,-32,47,-486,281,-22,56,70,39]},{"c":"celeste","p":["C04D","C05C"],"g":[-5672717,-2336523,-67,216,-52,36]},{"c":"celeste","p":["C04D","C05C"],"g":[-5672858,-2336215,-92,17,-341,171,-84,83]},{"c":"celeste","p":["C04C","C03D"],"g":[-5673056,-2334854,7,-282]},{"c":"celeste","p":["C03D","C04C"],"g":[-5673607,-2334480,33,-65,506,-243]},{"c":"celeste","p":[],"g":[-5673616,-2332945,-101,-21]},{"c":"celeste","p":["C05D"],"g":[-5672614,-2336963,37,-225]},{"c":"celeste","p":["C05D"],"g":[-5672892,-2337261,315,73]},{"c":"azul","p":["A39","A40"],"g":[-5671724,-2335483,-27,244]},{"c":"azul","p":["A36"],"g":[-5671186,-2333842,82,-17,-19,-48]},{"c":"azul","p":["A36"],"g":[-5671186,-2333842,-48,-95,-283,-120,-39,-48]},{"c":"azul","p":["A21","A24"],"g":[-5672034,-2332599,-416,-66]},{"c":"azul","p":["A25"],"g":[-5672522,-2331866,26,-207]},{"c":"azul","p":["A22","A23","A30"],"g":[-5671969,-2333144,802,150,40,29]},{"c":"azul","p":["A25"],"g":[-5672460,-2332307,-25,206]},{"c":"azul","p":["A21","A24"],"g":[-5672014,-2332580,842,170]},{"c":"azul","p":["A25"],"g":[-5672506,-2332082,-406,-66]},{"c":"azul","p":["A24"],"g":[-5672460,-2332684,26,-225]},{"c":"azul","p":["A39","A40","A37"],"g":[-5671752,-2335201,-37,630]},{"c":"azul","p":["A36"],"g":[-5671556,-2334114,113,-16,70,29]},{"c":"azul","p":["A21","A22","A24"],"g":[-5672023,-2332608,44,-527]},{"c":"azul","p":["A23"],"g":[-5672420,-2333050,14,-160]},{"c":"azul","p":["A35","A36"],"g":[-5671856,-2333942,406,56]},{"c":"azul","p":["A37","A38","A35"],"g":[-5671829,-2334186,30,-367]},{"c":"azul","p":["A35","A36"],"g":[-5671462,-2333801,-419,28]},{"c":"azul","p":["A35"],"g":[-5672344,-2334019,-396,-65]},{"c":"azul","p":["A36","A22","A35"],"g":[-5671891,-2333764,-61,366]},{"c":"azul","p":["A25","A20A","A20B"],"g":[-5672024,-2332571,-46,564,-71,8,-334,-92]},{"c":"azul","p":["A35","A36"],"g":[-5672324,-2333999,437,57]},{"c":"azul","p":["A37","A38"],"g":[-5671799,-2334562,-834,-94]},{"c":"azul","p":["A35","A36"],"g":[-5671891,-2333782,14,-151]},{"c":"azul","p":["A22","A23"],"g":[-5671988,-2333172,-407,-47]},{"c":"azul","p":["A23"],"g":[-5672415,-2333238,-376,-47]},{"c":"azul","p":["A22","A23"],"g":[-5671978,-2333182,26,-206]},{"c":"azul","p":["A24"],"g":[-5672470,-2332684,-386,-56]},{"c":"azul","p":["A37","A38"],"g":[-5671779,-2334562,662,62]},{"c":"azul","p":["A22","A23"],"g":[-5671942,-2333388,781,149]},{"c":"azul","p":["A39","A40"],"g":[-5672554,-2335332,793,102]},{"c":"azul","p":["A35","A36"],"g":[-5671830,-2334167,-36,216]},{"c":"azul","p":["A35"],"g":[-5672333,-2334028,26,-206]},{"c":"azul","p":["A35","A36"],"g":[-5671840,-2334186,-457,-58]},{"c":"azul","p":["A35"],"g":[-5672317,-2334244,-366,-55]},{"c":"azul","p":["A39","A40"],"g":[-5671019,-2335129,-722,-82]},{"c":"azul","p":["A23"],"g":[-5672405,-2333248,15,-178]},{"c":"azul","p":["A36","A35"],"g":[-5671566,-2334114,-254,-53]},{"c":"azul","p":["A35"],"g":[-5672334,-2333990,-26,207]},{"c":"azul","p":["A24"],"g":[-5672461,-2332656,-26,235]},{"c":"violeta","p":["C19B"],"g":[-5668154,-2330073,-22,442]},{"c":"violeta","p":["C19B","C19A"],"g":[-5668184,-2330093,-650,-99]},{"c":"violeta","p":["A13","A13A","A13B"],"g":[-5670089,-2330540,185,-53,423,-188,196,-485]},{"c":"violeta","p":["C19B"],"g":[-5668143,-2330082,314,54]},{"c":"violeta","p":["C19B","C18"],"g":[-5668174,-2330102,12,-433]},{"c":"violeta","p":["C18"],"g":[-5668821,-2331086,376,46]},{"c":"violeta","p":["C18"],"g":[-5668405,-2331783,-29,734]},{"c":"violeta","p":["C19A"],"g":[-5668844,-2330192,-41,404]},{"c":"violeta","p":["A18","A18A","A18B"],"g":[-5671187,-2331073,1047,136,18,76]},{"c":"violeta","p":["C18"],"g":[-5668038,-2330993,-386,-37]},{"c":"violeta","p":["A18","A18A","A18B"],"g":[-5670122,-2330852,23,312]},{"c":"violeta","p":[],"g":[-5669751,-2331371,456,95]},{"c":"violeta","p":["A13","A13A","A13B"],"g":[-5668854,-2330211,-1228,-197,-30,-29,12,-94]},{"c":"violeta","p":["C18","C19B","C19A"],"g":[-5668424,-2331030,-62,413,-234,-34,-71,-1,-21,27,-31,405]},{"c":"violeta","p":["A18","A18A","A18B"],"g":[-5670132,-2330852,-538,299,-458,357]}];
 
-  // Cada aparato tiene su color. Están elegidos para que se distingan bien entre
+  // Cada aparejo tiene su color. Están elegidos para que se distingan bien entre
   // ellos —también para el que no ve bien los colores— y para que ninguno sea rojo:
   // el rojo en esta app quiere decir "voltaje bajo".
   var CIRCUITOS = {
-    naranja:  { n:"Aparato 1", col:"#7f4ac8" },
-    rojo:     { n:"Aparato 2", col:"#155c8e" },
-    celeste:  { n:"Aparato 3", col:"#e8a369" },
-    azul:     { n:"Aparato 4", col:"#1e8a6e" },
-    amarillo: { n:"Aparato 5", col:"#c2559a" },
-    violeta:  { n:"Aparato 6", col:"#7fba24" },
-    verde:    { n:"Aparato 7", col:"#9a5b2a" },
-    marron:   { n:"Aparato 8", col:"#4fb3d9" }
+    naranja:  { n:"Aparejo 1", col:"#7f4ac8" },
+    rojo:     { n:"Aparejo 2", col:"#155c8e" },
+    celeste:  { n:"Aparejo 3", col:"#e8a369" },
+    azul:     { n:"Aparejo 4", col:"#1e8a6e" },
+    amarillo: { n:"Aparejo 5", col:"#c2559a" },
+    violeta:  { n:"Aparejo 6", col:"#7fba24" },
+    verde:    { n:"Aparejo 7", col:"#9a5b2a" },
+    marron:   { n:"Aparejo 8", col:"#4fb3d9" }
   };
   var ORDEN_CIRCUITOS = ["naranja","rojo","celeste","azul","amarillo","violeta","verde","marron"];
   function colorCircuito(c){ return (CIRCUITOS[c] || {}).col || "#777"; }
@@ -2871,7 +2936,7 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
       }
     }
 
-    // el número de cada aparato, arriba de su circuito
+    // el número de cada aparejo, arriba de su circuito
     if (soloLineas === "CIRCUITO"){
       var centros = {};
       for (var t2=0;t2<CERCO_ELECTRICO.length;t2++){
@@ -3225,6 +3290,236 @@ nav.lateral .lat-pie span{display:block;margin-top:4px;font-size:10.5px;line-hei
   pintarCuentas();
   contarCola().then(sincronizar, sincronizar);
   setTimeout(function(){ pedirUbicacion(true); }, 600);
+
+  // ---------- aceramiento: medir tramos sobre el mapa ----------
+  var K_ACER = "ypoti.acer";
+  var acerDatos = leer(K_ACER, []) || [];
+  var acerTraido = false;
+  var midiendoAcer = false, puntosAcer = [], conElegido = "DESMALEZADORA";
+  var COL_ACER = { FALTA:"#b03028", CURSO:"#c4800d", HECHO:"#2f7d4f" };
+  var NOM_CON  = { DESMALEZADORA:"Desmalezadora", MOCHILA:"Mochila de 20 L", TRACTOR:"Tractor" };
+  var NOM_EST  = { FALTA:"Falta hacer", CURSO:"En curso", HECHO:"Hecho" };
+  var VAR_EST  = { FALTA:"--malo", CURSO:"--alerta", HECHO:"--ok" };
+
+  // al revés que proyectar(): del punto que se tocó a lat y lon
+  function desproyectar(x, y, W, H){
+    if (!CAJA) CAJA = cajaMapa();
+    var kx = Math.cos((CAJA.la1 + CAJA.la2) / 2 * Math.PI / 180);
+    var anchoG = (CAJA.lo2 - CAJA.lo1) * kx, altoG = (CAJA.la2 - CAJA.la1);
+    var esc = Math.min(W / anchoG, H / altoG) * 0.94;
+    return [ (H/2 - y) / esc + (CAJA.la1 + CAJA.la2) / 2,
+             (x - W/2) / esc / kx + (CAJA.lo1 + CAJA.lo2) / 2 ];
+  }
+
+  function kmDe(pts){
+    var t = 0;
+    for (var i=1;i<pts.length;i++) t += metrosEntre(pts[i-1], pts[i]);
+    return t / 1000;
+  }
+  function kmTxt(k){ return (Math.round(k*100)/100).toString().replace(".", ",") + " km"; }
+  function unDecimal(k){ return (Math.round(k*10)/10).toString().replace(".", ","); }
+
+  function puntosATexto(pts){
+    var out = [];
+    for (var i=0;i<pts.length;i++) out.push(Number(pts[i][0]).toFixed(6)+","+Number(pts[i][1]).toFixed(6));
+    return out.join(";");
+  }
+  function textoAPuntos(txt){
+    if (!txt) return [];
+    var crudo = String(txt).split(";"), out = [];
+    for (var i=0;i<crudo.length;i++){
+      var q = crudo[i].split(",");
+      var la = parseFloat(q[0]), lo = parseFloat(q[1]);
+      if (!isNaN(la) && !isNaN(lo)) out.push([la, lo]);
+    }
+    return out;
+  }
+  function letra(i){ return String.fromCharCode(65 + (i % 26)); }
+
+  function dibujarAcer(){
+    var cv = $("mapaAcer");
+    if (!cv) return;
+    dibujarMapa(cv, function(){ return null; }, function(){ return COL_PASTO; }, null, null, false);
+    var W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    var g = cv.getContext("2d");
+    g.lineCap = "round"; g.lineJoin = "round";
+
+    for (var i=0;i<acerDatos.length;i++){
+      var t = acerDatos[i];
+      if (String(t.ESTADO) === "BORRADO") continue;
+      var pts = textoAPuntos(t.PUNTOS);
+      if (pts.length < 2) continue;
+      g.beginPath();
+      for (var j=0;j<pts.length;j++){
+        var q = proyectar(pts[j][0], pts[j][1], W, H);
+        if (j) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]);
+      }
+      g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 6; g.stroke();
+      g.strokeStyle = COL_ACER[t.ESTADO] || COL_ACER.FALTA; g.lineWidth = 3.4; g.stroke();
+    }
+
+    if (puntosAcer.length){
+      g.beginPath();
+      for (var k=0;k<puntosAcer.length;k++){
+        var q2 = proyectar(puntosAcer[k][0], puntosAcer[k][1], W, H);
+        if (k) g.lineTo(q2[0], q2[1]); else g.moveTo(q2[0], q2[1]);
+      }
+      g.strokeStyle = "rgba(255,255,255,.9)"; g.lineWidth = 6; g.stroke();
+      g.strokeStyle = "#0f6f8c"; g.lineWidth = 3.4;
+      g.setLineDash([7,5]); g.stroke(); g.setLineDash([]);
+      for (var m=0;m<puntosAcer.length;m++){
+        var c = proyectar(puntosAcer[m][0], puntosAcer[m][1], W, H);
+        g.beginPath(); g.arc(c[0], c[1], 8, 0, Math.PI*2);
+        g.fillStyle = "#0f6f8c"; g.fill();
+        g.lineWidth = 2; g.strokeStyle = "#fff"; g.stroke();
+        g.font = "700 10px " + getComputedStyle(document.body).fontFamily;
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillStyle = "#fff"; g.fillText(letra(m), c[0], c[1] + 0.5);
+      }
+    }
+  }
+
+  function pintarAcer(){
+    dibujarAcer();
+    var vivos = [];
+    for (var i=0;i<acerDatos.length;i++) if (String(acerDatos[i].ESTADO) !== "BORRADO") vivos.push(acerDatos[i]);
+
+    var sum = { FALTA:0, CURSO:0, HECHO:0 };
+    for (var j=0;j<vivos.length;j++){
+      var e = vivos[j].ESTADO || "FALTA";
+      if (sum[e] === undefined) e = "FALTA";
+      sum[e] += parseFloat(vivos[j].KM) || 0;
+    }
+    $("kmFalta").textContent = unDecimal(sum.FALTA);
+    $("kmCurso").textContent = unDecimal(sum.CURSO);
+    $("kmHecho").textContent = unDecimal(sum.HECHO);
+
+    var orden = { FALTA:0, CURSO:1, HECHO:2 };
+    vivos.sort(function(a,b){ return (orden[a.ESTADO]||0) - (orden[b.ESTADO]||0); });
+
+    var html = "";
+    for (var k=0;k<vivos.length;k++){
+      var t = vivos[k], est = t.ESTADO || "FALTA";
+      if (!NOM_EST[est]) est = "FALTA";
+      html += '<li><div class="item" style="--c:var('+VAR_EST[est]+')">'
+           +   '<div class="fila1"><span class="nom-acer">'+esc(t.NOMBRE||"Tramo")+'</span>'
+           +     '<time>'+kmTxt(parseFloat(t.KM)||0)+'</time></div>'
+           +   '<div class="tip" style="color:var('+VAR_EST[est]+')">'+NOM_EST[est]+'</div>'
+           +   '<div class="obs">'+esc(NOM_CON[t.CON]||t.CON||"\u2014")+' \u00b7 lo carg\u00f3 '+esc(t.CARGADO_POR||"\u2014")+'</div>'
+           +   (est === "FALTA" ? '<button class="grande hecho" type="button" data-acer="CURSO" data-ida="'+esc(t.ID)+'">Lo est\u00e1n haciendo</button>' : '')
+           +   (est === "CURSO" ? '<button class="grande hecho" type="button" data-acer="HECHO" data-ida="'+esc(t.ID)+'">Ya est\u00e1 hecho</button>' : '')
+           + '</div></li>';
+    }
+    $("listaAcer").innerHTML = html;
+    $("vacioAcer").hidden = vivos.length > 0;
+
+    var faltan = 0;
+    for (var m=0;m<vivos.length;m++) if ((vivos[m].ESTADO||"FALTA") === "FALTA") faltan++;
+    var c = $("cuentaAcer");
+    if (c){ c.textContent = faltan; c.hidden = (faltan === 0); }
+  }
+
+  function traerAcer(){
+    if (acerTraido) return Promise.resolve(acerDatos);
+    return fetch(API + "?hoja=ACERAMIENTO&t=" + Date.now(), { method:"GET" })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j || !j.ok) throw new Error("respuesta rara");
+        acerDatos = j.filas || [];
+        acerTraido = true;
+        guardar(K_ACER, acerDatos);
+        pintarAcer();
+        return acerDatos;
+      })
+      .catch(function(){ /* sin senal queda lo del telefono */ });
+  }
+
+  function avisarMedida(){
+    if (!puntosAcer.length){ $("pieAcer").textContent = "Toc\u00e1 el mapa en el punto A."; return; }
+    if (puntosAcer.length === 1){ $("pieAcer").textContent = "Punto A marcado. Ahora toc\u00e1 el punto B."; return; }
+    $("pieAcer").textContent = puntosAcer.length + " puntos \u00b7 " + kmTxt(kmDe(puntosAcer));
+  }
+  function empezarMedida(){
+    midiendoAcer = true; puntosAcer = [];
+    $("acerBotones").hidden = true; $("acerMidiendo").hidden = false;
+    $("formAcer").hidden = true;
+    avisarMedida(); dibujarAcer();
+  }
+  function cortarMedida(){
+    midiendoAcer = false; puntosAcer = [];
+    $("acerBotones").hidden = false; $("acerMidiendo").hidden = true;
+    $("formAcer").hidden = true;
+    $("pieAcer").textContent = "Toc\u00e1 \u00abMedir un tramo\u00bb y marc\u00e1 el punto A y el punto B.";
+    dibujarAcer();
+  }
+
+  function guardarAcer(){
+    var nombre = $("nombreAcer").value.trim();
+    if (!nombre){ aviso("Ponele un nombre al tramo", true); return; }
+    if (puntosAcer.length < 2){ aviso("Falta marcar el punto B", true); return; }
+    var km = Math.round(kmDe(puntosAcer) * 1000) / 1000;
+    var fila = { id:"AC"+Date.now(), fecha:hoyISO(), nombre:nombre,
+                 puntos:puntosATexto(puntosAcer), km:km, con:conElegido, autor:autor||"" };
+    acerDatos = acerDatos.concat([{ ID:fila.id, FECHA:fila.fecha, NOMBRE:fila.nombre,
+                                    PUNTOS:fila.puntos, KM:String(km), CON:fila.con,
+                                    ESTADO:"FALTA", CARGADO_POR:fila.autor, FECHA_FIN:"", HIZO:"" }]);
+    guardar(K_ACER, acerDatos);
+    var p = { hoja:"ACERAMIENTO", accion:"nueva", fila:fila };
+    cortarMedida(); pintarAcer();
+    aviso("Tramo guardado: " + kmTxt(km));
+    mandar(p).then(function(){ pintarAcer(); }).catch(function(){ encolar(p); });
+  }
+
+  function cambiarEstadoAcer(id, est){
+    for (var i=0;i<acerDatos.length;i++) if (String(acerDatos[i].ID) === String(id)){
+      acerDatos[i].ESTADO = est;
+      if (est === "HECHO"){ acerDatos[i].FECHA_FIN = hoyISO(); acerDatos[i].HIZO = autor || ""; }
+      break;
+    }
+    guardar(K_ACER, acerDatos); pintarAcer();
+    var p = { hoja:"ACERAMIENTO", accion:"estado", id:id, estado:est, fecha:hoyISO(), quien:autor||"" };
+    mandar(p).then(function(){ pintarAcer(); }).catch(function(){ encolar(p); });
+  }
+
+  $("mapaAcer").addEventListener("click", function(ev){
+    if (!midiendoAcer) return;
+    if (puntosAcer.length >= 12){ aviso("Son muchos puntos para un tramo", true); return; }
+    var cv = $("mapaAcer"), caja = cv.getBoundingClientRect();
+    puntosAcer.push(desproyectar(ev.clientX - caja.left, ev.clientY - caja.top,
+                                 cv.clientWidth, cv.clientHeight));
+    avisarMedida(); dibujarAcer();
+  });
+  $("btnMedirAcer").addEventListener("click", empezarMedida);
+  $("btnCancelAcer").addEventListener("click", cortarMedida);
+  $("cancelFormAcer").addEventListener("click", cortarMedida);
+  $("btnSacarPunto").addEventListener("click", function(){
+    puntosAcer.pop(); avisarMedida(); dibujarAcer();
+    if ($("formAcer").hidden === false && puntosAcer.length < 2) $("formAcer").hidden = true;
+  });
+  $("btnListoAcer").addEventListener("click", function(){
+    if (puntosAcer.length < 2){ aviso("Marc\u00e1 por lo menos dos puntos", true); return; }
+    $("kmAcer").textContent = "Son " + kmTxt(kmDe(puntosAcer)) + " entre los " + puntosAcer.length + " puntos.";
+    $("formAcer").hidden = false;
+    $("nombreAcer").focus();
+  });
+  $("conAcer").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-con]") : null;
+    if (!b) return;
+    conElegido = b.getAttribute("data-con");
+    var bs = $("conAcer").querySelectorAll("button[data-con]");
+    for (var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", String(bs[i] === b));
+  });
+  $("formAcer").addEventListener("submit", function(ev){ ev.preventDefault(); guardarAcer(); });
+  $("listaAcer").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-acer]") : null;
+    if (!b) return;
+    cambiarEstadoAcer(b.getAttribute("data-ida"), b.getAttribute("data-acer"));
+  });
+  window.addEventListener("resize", function(){
+    if (!$("pantallaAceramiento").hidden) dibujarAcer();
+  });
+  pintarAcer();
 
   // ---------- eventos ----------
   document.querySelector("nav.lateral").addEventListener("click", function(ev){
